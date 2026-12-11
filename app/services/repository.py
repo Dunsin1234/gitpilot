@@ -3,6 +3,7 @@ import re
 import subprocess
 import tempfile
 
+from app.retrieval.search import retrieve_chunks
 from pathlib import Path
 
 
@@ -17,6 +18,7 @@ SUPPORTED_EXTENSIONS = {
 MAX_FILES = 8
 MAX_FILE_BYTES = 48000
 MAX_FILE_CHARS = 5000
+MAX_INDEX_FILES = 40
 
 IGNORED_WORDS = {
     "the", "and", "when", "with", "from",
@@ -203,9 +205,10 @@ def inspect_repository(url: str, issue: str) -> dict:
             )
         )
 
-        selected_files = []
 
-        for file in ranked[:MAX_FILES]:
+        index_files = []
+
+        for file in ranked[:MAX_INDEX_FILES]:
             raw_content = run_git([
                 "-C", str(repo_path),
                 "cat-file", "blob",
@@ -216,28 +219,74 @@ def inspect_repository(url: str, issue: str) -> dict:
                 "utf-8", errors="replace"
             )
 
-            selected_files.append({
+            index_files.append({
                 "path": file["path"],
-                "content": content[:MAX_FILE_CHARS],
-                "truncated": len(content) > MAX_FILE_CHARS
+                "content": content
             })
 
         print(
-            f"[Repository] Selected "
-            f"{len(selected_files)} relevant files.",
+            f"[Repository] Indexing "
+            f"{len(index_files)} source files.",
             flush=True
+        )
+
+        chunks = retrieve_chunks(
+            index_files,
+            issue,
+            limit=8
+        )
+
+        grouped_files = {}
+
+        for chunk in chunks:
+            path = chunk["path"]
+
+            excerpt = (
+                f"Lines {chunk['start_line']}-"
+                f"{chunk['end_line']} | "
+                f"Symbol: {chunk['symbol']}\n"
+                f"{chunk['content']}"
+            )
+
+            if chunk["truncated"]:
+                excerpt += "\n[Long line truncated]"
+
+            if path not in grouped_files:
+                grouped_files[path] = {
+                    "path": path,
+                    "content": excerpt,
+                    "truncated": True
+                }
+            else:
+                grouped_files[path]["content"] += (
+                    "\n\n" + excerpt
+                )
+
+        selected_files = list(
+            grouped_files.values()
         )
 
         return {
             "repository_url": repository_url,
             "commit": commit,
             "total_files": len(candidates),
+            "indexed_files": len(index_files),
+            "retrieval_method": "hybrid_rrf",
             "file_tree": [
                 file["path"]
                 for file in candidates[:100]
             ],
-            "files": selected_files
+            "files": selected_files,
+            "retrieved_chunks": [
+                {
+                    key: value
+                    for key, value in chunk.items()
+                    if key != "content"
+                }
+                for chunk in chunks
+            ]
         }
+
 
 
 if __name__ == "__main__":
