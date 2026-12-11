@@ -1,0 +1,42 @@
+from fastapi import FastAPI
+from app.api.tasks import router as task_router
+
+
+app = FastAPI(
+    title="DevPilot AI",
+    description="Autonomous Multi-Agent Software Engineering Platform",
+    version="0.1.0"
+)
+
+app.include_router(task_router)
+
+
+@app.get("/")
+def root():
+    return {
+        "name": "DevPilot AI",
+        "version": "0.1.0",
+        "status": "running"
+    }
+
+
+@app.get("/health")
+def health_check():
+    return {"status": "healthy"}
+
+
+@app.get("/agents")
+def get_agents():
+    return {
+        "active": [
+            "analysis",
+            "planning"
+        ],
+        "planned": [
+            "coding",
+            "testing",
+            "debugging",
+            "review",
+            "supervisor"
+        ]
+    }
