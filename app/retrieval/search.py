@@ -3,7 +3,8 @@ import re
 from qdrant_client import QdrantClient, models
 
 from app.retrieval.chunker import chunk_source
-from app.retrieval.embeddings import get_embedder
+from app.retrieval.embeddings import get_embedder, MODEL_NAME
+from app.retrieval.cache import EmbeddingCache
 
 
 COLLECTION = "code_chunks"
@@ -66,13 +67,23 @@ def retrieve_chunks(
     ]
 
     if embedder is None:
+
         embedder = get_embedder()
 
-    vectors = [
-        list(map(float, vector))
-        for vector in embedder.embed(documents)
-    ]
+        cache = EmbeddingCache()
 
+        vectors = cache.get_vectors(
+            documents,
+            MODEL_NAME,
+            embedder
+        )
+
+    else:
+
+        vectors = [
+            list(map(float, vector))
+            for vector in embedder.embed(documents)
+        ]
     query_vector = list(map(
         float,
         next(iter(embedder.query_embed(issue)))

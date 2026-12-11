@@ -25,3 +25,6 @@ workspace/
 
 # Logs
 *.log
+
+# Local embedding cache
+.cache/
