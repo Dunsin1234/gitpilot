@@ -1,0 +1,52 @@
+[
+  {
+    "name": "Shopping Cart",
+    "status": "awaiting_human_review",
+    "success": true,
+    "attempts": 1,
+    "latency": 8.68,
+    "tests_executed": 6,
+    "patch": "--- a/buggy_cart.py\n+++ b/buggy_cart.py\n@@ -1,7 +1,7 @@\n def calculate_total(prices):\n     total = sum(prices)\n \n-    return total + 10\n+    return total\n \n \n def apply_discount(total, percentage):\n",
+    "test_output": "test_discount (__main__.CartTests.test_discount) ... ok\ntest_empty_cart (__main__.CartTests.test_empty_cart) ... ok\ntest_multiple_items (__main__.CartTests.test_multiple_items) ... ok\ntest_remove_item (__main__.CartTests.test_remove_item) ... ok\ntest_single_item (__main__.CartTests.test_single_item) ... ok\ntest_zero_price (__main__.CartTests.test_zero_price) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.001s\n\nOK\n"
+  },
+  {
+    "name": "Binary Search",
+    "status": "awaiting_human_review",
+    "success": true,
+    "attempts": 1,
+    "latency": 9.227,
+    "tests_executed": 6,
+    "patch": "--- a/binary_search.py\n+++ b/binary_search.py\n@@ -2,7 +2,7 @@\n     left = 0\n     right = len(nums) - 1\n \n-    while left < right:\n+    while left <= right:\n         mid = (left + right) // 2\n \n         if nums[mid] == target:\n",
+    "test_output": "test_case_0 (__main__.RegressionTests.test_case_0) ... ok\ntest_case_1 (__main__.RegressionTests.test_case_1) ... ok\ntest_case_2 (__main__.RegressionTests.test_case_2) ... ok\ntest_case_3 (__main__.RegressionTests.test_case_3) ... ok\ntest_case_4 (__main__.RegressionTests.test_case_4) ... ok\ntest_case_5 (__main__.RegressionTests.test_case_5) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.001s\n\nOK\n"
+  },
+  {
+    "name": "Duplicate Removal",
+    "status": "awaiting_human_review",
+    "success": true,
+    "attempts": 1,
+    "latency": 9.856,
+    "tests_executed": 6,
+    "patch": "--- a/deduplicate.py\n+++ b/deduplicate.py\n@@ -1,2 +1,2 @@\n def remove_duplicates(nums):\n-    return sorted(set(nums))\n+    return list(dict.fromkeys(nums))\n",
+    "test_output": "test_case_0 (__main__.RegressionTests.test_case_0) ... ok\ntest_case_1 (__main__.RegressionTests.test_case_1) ... ok\ntest_case_2 (__main__.RegressionTests.test_case_2) ... ok\ntest_case_3 (__main__.RegressionTests.test_case_3) ... ok\ntest_case_4 (__main__.RegressionTests.test_case_4) ... ok\ntest_case_5 (__main__.RegressionTests.test_case_5) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.001s\n\nOK\n"
+  },
+  {
+    "name": "Merge Intervals",
+    "status": "awaiting_human_review",
+    "success": true,
+    "attempts": 1,
+    "latency": 10.464,
+    "tests_executed": 6,
+    "patch": "--- a/intervals.py\n+++ b/intervals.py\n@@ -6,8 +6,8 @@\n     merged = [intervals[0][:]]\n \n     for start, end in intervals[1:]:\n-        if start < merged[-1][1]:\n-            merged[-1][1] = end\n+        if start <= merged[-1][1]:\n+            merged[-1][1] = max(merged[-1][1], end)\n         else:\n             merged.append([start, end])\n \n",
+    "test_output": "test_case_0 (__main__.RegressionTests.test_case_0) ... ok\ntest_case_1 (__main__.RegressionTests.test_case_1) ... ok\ntest_case_2 (__main__.RegressionTests.test_case_2) ... ok\ntest_case_3 (__main__.RegressionTests.test_case_3) ... ok\ntest_case_4 (__main__.RegressionTests.test_case_4) ... ok\ntest_case_5 (__main__.RegressionTests.test_case_5) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.001s\n\nOK\n"
+  },
+  {
+    "name": "Average Calculation",
+    "status": "awaiting_human_review",
+    "success": true,
+    "attempts": 1,
+    "latency": 9.534,
+    "tests_executed": 6,
+    "patch": "--- a/statistics_utils.py\n+++ b/statistics_utils.py\n@@ -1,2 +1,4 @@\n def average(nums):\n+    if not nums:\n+        return 0\n     return sum(nums) / len(nums)\n",
+    "test_output": "test_case_0 (__main__.RegressionTests.test_case_0) ... ok\ntest_case_1 (__main__.RegressionTests.test_case_1) ... ok\ntest_case_2 (__main__.RegressionTests.test_case_2) ... ok\ntest_case_3 (__main__.RegressionTests.test_case_3) ... ok\ntest_case_4 (__main__.RegressionTests.test_case_4) ... ok\ntest_case_5 (__main__.RegressionTests.test_case_5) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.005s\n\nOK\n"
+  }
+]
