@@ -27,4 +27,4 @@ workspace/
 *.log
 
 # Local embedding cache
-.cache/
+.cache/.env.infra
