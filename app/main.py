@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 from app.api.tasks import router as task_router
+from app.api.repairs import router as repairs_router
 
 
 app = FastAPI(
@@ -9,6 +10,7 @@ app = FastAPI(
 )
 
 app.include_router(task_router)
+app.include_router(repairs_router)
 
 
 @app.get("/")
