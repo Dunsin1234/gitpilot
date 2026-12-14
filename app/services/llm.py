@@ -6,6 +6,8 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types, errors
 
+from app.services.rate_limiter import wait_for_permit
+
 load_dotenv()
 
 MAX_ATTEMPTS = 3
@@ -54,6 +56,8 @@ def generate_response(prompt: str) -> str:
                 start = time.perf_counter()
 
                 try:
+                    wait_for_permit()
+
                     response = client.models.generate_content(
                         model=model,
                         contents=prompt

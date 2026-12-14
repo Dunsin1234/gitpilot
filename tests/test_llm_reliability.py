@@ -8,6 +8,7 @@ from app.services import llm
 
 @pytest.fixture
 def client(monkeypatch):
+    monkeypatch.setenv("GEMINI_RPM_LIMIT", "0")
     monkeypatch.setenv("GEMINI_API_KEY", "test-key")
     monkeypatch.setenv("GEMINI_MODEL", "test-model")
     monkeypatch.delenv("GEMINI_FALLBACK_MODEL", raising=False)
