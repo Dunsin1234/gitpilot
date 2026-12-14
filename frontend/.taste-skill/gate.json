@@ -1,0 +1,1027 @@
+{
+ "start": "2026-12-14T00:28:12.410Z",
+ "round": 3,
+ "idle": 0,
+ "errors": 0,
+ "status": "open",
+ "history": [
+  {
+   "at": "2026-12-14T00:39:18.003Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 22,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-14T00:42:43.716Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 19,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-14T01:46:04.376Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 25,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": null,
+  "url": "http://localhost:5173/",
+  "root": null,
+  "kind": "software",
+  "category": "engineering workspace",
+  "primary": "New repair",
+  "rounds": 3,
+  "start": "2026-12-14T00:28:12.410Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "7805e2b04efd7648:da39a3ee",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "7805e2b04efd7648",
+ "page": "http://localhost:5173/",
+ "found": {
+  "fails": [
+   {
+    "check": "hero-fill",
+    "where": "main#main > div.columns.operations \"Repair workflow\"",
+    "msg": "the next section shows on the first screen: it starts at 235px on a 900px screen (the hero ends at 140px)",
+    "fix": "let the hero fill the first screen alone (min-height: 100svh, less above it): nothing of the next section on load",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "hero-fill"
+    ],
+    "wheres": [
+     "main#main > div.columns.operations \"Repair workflow\""
+    ]
+   },
+   {
+    "check": "nav",
+    "where": "div#root > div.shell > div.body > header",
+    "msg": "the nav has no bar, and its pieces sit past the content's edges (1114-1396px against 278-1162px)",
+    "fix": "make the nav one bar from the content's left edge to its right edge, with every link and action inside it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "nav"
+    ],
+    "wheres": [
+     "div#root > div.shell > div.body > header"
+    ]
+   },
+   {
+    "check": "button-styles",
+    "where": "(one screen)",
+    "msg": "3 button styles on one screen: soft, fill #f6f8f9, outline #dce4e8 (\"Search Ctrl+K\"); soft, fill #11643e (\"New repair\"); soft, outline #dce4e8 (\"Replay\"); the odd one out: \"Replay\"",
+    "fix": "one primary and one secondary button: one shape, one height per size, one label size",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "button-styles"
+    ],
+    "wheres": [
+     "(one screen)"
+    ]
+   },
+   {
+    "check": "button-styles",
+    "where": "(the page)",
+    "msg": "3 button styles on the page: soft, fill #f6f8f9, outline #dce4e8 x2 (\"Search Ctrl+K\"); soft, fill #11643e x1 (\"New repair\"); soft, outline #dce4e8 x1 (\"Replay\")",
+    "fix": "one primary and one secondary button: one shape, one height per size, one label size",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "button-styles"
+    ],
+    "wheres": [
+     "(the page)"
+    ]
+   },
+   {
+    "check": "off-grid",
+    "where": "div.shell > div.body > header > span.crumb \"Workspace /\"",
+    "msg": "left edge at 287px, 9px off the page margin at 278px (3 elements, like h1)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "off-grid"
+    ],
+    "wheres": [
+     "div.shell > div.body > header > span.crumb \"Workspace /\""
+    ]
+   },
+   {
+    "check": "motion-layer",
+    "where": "html[data-motion]",
+    "msg": "the page marks <html data-motion> but motion.css is not loaded: buttons, links, cards and photos answer nothing on hover",
+    "fix": "link assets/motion/motion.css after cards.css and keep data-motion on <html> (both, or neither)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "motion-layer"
+    ],
+    "wheres": [
+     "html[data-motion]"
+    ]
+   },
+   {
+    "check": "moment-none",
+    "where": "(the page)",
+    "msg": "a software page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+    "fix": "deal one (moments.mjs pick --page software) and mount it in its own section",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "moment-none"
+    ],
+    "wheres": [
+     "(the page)"
+    ]
+   },
+   {
+    "check": "hero-screen",
+    "where": "main#main > div.row \"Engineering overviewNew repair\"",
+    "msg": "the hero ends at 140px on a 900px screen, 760px above the fold: it ends at the fold, 1px either way (SR-1)",
+    "fix": "make the hero exactly one screen (height: 100svh, its content fitted inside), never taller or shorter",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "hero-screen"
+    ],
+    "wheres": [
+     "main#main > div.row \"Engineering overviewNew repair\""
+    ]
+   },
+   {
+    "check": "hero-screen",
+    "where": "main#main > div:nth-of-type(2) \"Live repair data unavailable. Reconnect\"",
+    "msg": "742px of the next section shows on the first screen (from 158px on a 900px screen): nothing below the hero shows at load (SR-1)",
+    "fix": "end the hero at the fold so nothing of the next section shows at load (hero height: 100svh)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "hero-screen"
+    ],
+    "wheres": [
+     "main#main > div:nth-of-type(2) \"Live repair data unavailable. Reconnect\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "main#main > div:nth-of-type(2) \"Live repair data unavailable. Reconnect\"",
+    "msg": "the section is 40px tall (0 screens), 860px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "main#main > div:nth-of-type(2) \"Live repair data unavailable. Reconnect\"",
+     "main#main > div.columns.operations \"Repair workflowArchitecture demoScenario\"",
+     "main#main > div.row \"Engineering overviewNew repair\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "main#main > div.row > h1 \"Engineering overview\"",
+    "msg": "the screen at scroll 0px (stride 0) shows 42px of section 1 and the heading of section 1 whole and the content of 3 sections, over 24px each beside section 3: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "main#main > div.row > h1 \"Engineering overview\"",
+     "main#main > div.row \"Engineering overviewNew repair\"",
+     "main#main > div:nth-of-type(2) \"Live repair data unavailable. Reconnect\"",
+     "main#main > div.columns.operations \"Repair workflowArchitecture demoScenario\""
+    ]
+   },
+   {
+    "check": "one-heading",
+    "where": "div:nth-of-type(2) > section:nth-of-type(1) > div.row > h2 \"Infrastructure\"",
+    "msg": "the section holds 3 h2 headings: one per section, first in its .wrap (SR-5)",
+    "fix": "give each section one h2, first in its .wrap, and the hero only its h1",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-heading"
+    ],
+    "wheres": [
+     "div:nth-of-type(2) > section:nth-of-type(1) > div.row > h2 \"Infrastructure\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div#root > div.shell > div.body > header \"GitpilotWorkspace /OverviewSearch Ctrl+K\"",
+    "msg": "the nav's content runs 287px from the left and 43px from the right (read from its outermost blocks: no .wrap): the page's container starts at 278px; 287 and 43px are not one margin; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+    "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div#root > div.shell > div.body > header \"GitpilotWorkspace /OverviewSearch Ctrl+K\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "main#main > div.row \"Engineering overviewNew repair\"",
+    "msg": "the content of section 1 runs 278px from the left and 34px from the right (read from its outermost blocks: no .wrap): 278 and 34px are not one margin; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+    "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "main#main > div.row \"Engineering overviewNew repair\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "main#main > div.columns.operations \"Repair workflowArchitecture demoScenario\"",
+    "msg": "the content of section 3 runs 278px from the left and 34px from the right (read from its outermost blocks: no .wrap): 278 and 34px are not one margin; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+    "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "main#main > div.columns.operations \"Repair workflowArchitecture demoScenario\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div#root \"Skip to contentGitpilotOverviewRepair Wo\"",
+    "msg": "a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div#root \"Skip to contentGitpilotOverviewRepair Wo\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "span#recharts_measurement_span \"Shopping Cart\"",
+    "msg": "a <span> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (and 3 more like it: \"Engineering overviewNew \", \"Live repair data unavail\", \"Repair workflowArchitect\") (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "span#recharts_measurement_span \"Shopping Cart\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div:nth-of-type(2) > section:nth-of-type(1) > div.row > h2 \"Infrastructure\"",
+    "msg": "the h2 starts 710px right of the container's left: every h1 and h2 starts on it, 2px either way (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div:nth-of-type(2) > section:nth-of-type(1) > div.row > h2 \"Infrastructure\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div:nth-of-type(2) > section:nth-of-type(2) > div.row > h2 \"Controlled baseline\"",
+    "msg": "the h2 starts 710px right of the container's left: every h1 and h2 starts on it, 2px either way (and 3 more like it: x 381, x 302, \"Repair workflow\") (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div:nth-of-type(2) > section:nth-of-type(2) > div.row > h2 \"Controlled baseline\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "main#main > div.columns.operations > div:nth-of-type(1) > section.flow \"Repair workflowArchitecture demoScenario\"",
+    "msg": "a box over half the container wide runs 278-968px, not on the container's lines at 278-1406px (SR-6)",
+    "fix": "run the picture or box from the container's left line to its right line, or put it in a row or a split",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "main#main > div.columns.operations > div:nth-of-type(1) > section.flow \"Repair workflowArchitecture demoScenario\""
+    ]
+   },
+   {
+    "check": "row-lines",
+    "where": "div.columns.operations > div:nth-of-type(1) > section.flow > div.previewFlow \"AnalysisPlanningCoding\"",
+    "msg": "a row of 3 items: its first item starts at 302px, the container's left line at 278px; its last item ends at 944px, the container's right line at 1406px (2px either way) (SR-7)",
+    "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "div.columns.operations > div:nth-of-type(1) > section.flow > div.previewFlow \"AnalysisPlanningCoding\""
+    ]
+   },
+   {
+    "check": "hero-fill",
+    "where": "main#main > div:nth-of-type(2) \"Live repair data unavailable. Reconnect\"",
+    "msg": "the next section shows on the first screen: it starts at 184px on a 844px screen (the hero ends at 166px)",
+    "fix": "let the hero fill the first screen alone (min-height: 100svh, less above it): nothing of the next section on load",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "hero-fill"
+    ],
+    "wheres": [
+     "main#main > div:nth-of-type(2) \"Live repair data unavailable. Reconnect\""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "div.columns.operations h2 \"Infrastructure\"",
+    "msg": "starts at x 987.9; the lines are 277.8 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "div.columns.operations h2 \"Infrastructure\""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "div.columns.operations h2 \"Controlled baseline\"",
+    "msg": "starts at x 987.9; the lines are 277.8 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "div.columns.operations h2 \"Controlled baseline\""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "div.columns.operations p \"5 of 5 repairs passed on the fir\"",
+    "msg": "starts at x 987.9; the lines are 277.8 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "div.columns.operations p \"5 of 5 repairs passed on the fir\""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "assets",
+    "where": "(the page)",
+    "msg": "the data file backend/api/v1/system/metrics did not load (502)",
+    "fix": "fix the path, or remove the reference",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-buttons",
+    "where": "div.shell > div.body > header > button.search \"Search Ctrl+K\"",
+    "msg": "\"Search Ctrl+K\" does not start with a verb (book, buy, try, start, get, see...) (and 3 more like it: \"New repair\", \"Reconnect\", \"Replay\")",
+    "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-actions",
+    "where": "(the page)",
+    "msg": "the main action \"New repair\" does not read word for word the same in the closing section",
+    "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "stranded-action",
+    "where": "main#main > div.row > a.primary \"New repair\"",
+    "msg": "stands 628px across from the nearest text of its block (\"Engineering overview\")",
+    "fix": "put the button under or beside the text it belongs to",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "share-meta",
+    "where": "head",
+    "msg": "the head lacks og:title, og:description, og:image, twitter:card, an icon, theme-color: a shared link shows no picture or title of its own",
+    "fix": "copy the head block of starter.html: og tags, twitter:card, the icon and theme-color (references/system.md, Head)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-air",
+    "where": "main#main > div:nth-of-type(2) / main#main > div.columns.operations",
+    "msg": "65px of air between the content of these two sections: 128-480px (64-600px WARN) (SR-3)",
+    "fix": "keep 128-480px of air between the content of neighbouring sections (112-420px on a phone): the sections' padding (--padt, --padb)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "flush",
+    "where": "main#main > div.row > a.primary \"New repair\"",
+    "msg": "div.row and div:nth-of-type(2) run together: 18px between their content, on one ground",
+    "fix": "give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "div.shell > div.body > header > a.mobile.logo \"Gitpilot\"",
+    "msg": "a 70x38px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "input#position",
+    "msg": "a 322x38px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "no-visual",
+    "where": "main#main > div.columns.operations \"Repair workflow\"",
+    "msg": "pictures, effects and mocks cover 22% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "off-grid",
+    "where": "div.shell > div.body > header > a.mobile.logo \"Gitpilot\"",
+    "msg": "left edge at 16px, 2px off the page margin at 18px (12 elements, like h1)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "main#main > div.row / main#main > div:nth-of-type(2)",
+    "msg": "18px between these sections, -28% against the median 25px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "main#main > div:nth-of-type(2) / main#main > div.columns.operations",
+    "msg": "32px between these sections, +28% against the median 25px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-family",
+    "where": "div#root > div.shell > div.body > header",
+    "msg": "the nav's links come in 2 sizes (13, 10px)",
+    "fix": "keep one nav on every screen: the same bar, fill, links and type",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 64,
+   "layout": 12
+  }
+ },
+ "open": [
+  {
+   "check": "hero-fill",
+   "where": "main#main > div.columns.operations \"Repair workflow\"",
+   "msg": "the next section shows on the first screen: it starts at 235px on a 900px screen (the hero ends at 140px)",
+   "fix": "let the hero fill the first screen alone (min-height: 100svh, less above it): nothing of the next section on load",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "hero-fill"
+   ],
+   "wheres": [
+    "main#main > div.columns.operations \"Repair workflow\""
+   ]
+  },
+  {
+   "check": "nav",
+   "where": "div#root > div.shell > div.body > header",
+   "msg": "the nav has no bar, and its pieces sit past the content's edges (1114-1396px against 278-1162px)",
+   "fix": "make the nav one bar from the content's left edge to its right edge, with every link and action inside it",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "nav"
+   ],
+   "wheres": [
+    "div#root > div.shell > div.body > header"
+   ]
+  },
+  {
+   "check": "button-styles",
+   "where": "(one screen)",
+   "msg": "3 button styles on one screen: soft, fill #f6f8f9, outline #dce4e8 (\"Search Ctrl+K\"); soft, fill #11643e (\"New repair\"); soft, outline #dce4e8 (\"Replay\"); the odd one out: \"Replay\"",
+   "fix": "one primary and one secondary button: one shape, one height per size, one label size",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "button-styles"
+   ],
+   "wheres": [
+    "(one screen)"
+   ]
+  },
+  {
+   "check": "button-styles",
+   "where": "(the page)",
+   "msg": "3 button styles on the page: soft, fill #f6f8f9, outline #dce4e8 x2 (\"Search Ctrl+K\"); soft, fill #11643e x1 (\"New repair\"); soft, outline #dce4e8 x1 (\"Replay\")",
+   "fix": "one primary and one secondary button: one shape, one height per size, one label size",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "button-styles"
+   ],
+   "wheres": [
+    "(the page)"
+   ]
+  },
+  {
+   "check": "off-grid",
+   "where": "div.shell > div.body > header > span.crumb \"Workspace /\"",
+   "msg": "left edge at 287px, 9px off the page margin at 278px (3 elements, like h1)",
+   "fix": "move it onto the page margin, or the column edge its section uses",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "off-grid"
+   ],
+   "wheres": [
+    "div.shell > div.body > header > span.crumb \"Workspace /\""
+   ]
+  },
+  {
+   "check": "motion-layer",
+   "where": "html[data-motion]",
+   "msg": "the page marks <html data-motion> but motion.css is not loaded: buttons, links, cards and photos answer nothing on hover",
+   "fix": "link assets/motion/motion.css after cards.css and keep data-motion on <html> (both, or neither)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "motion-layer"
+   ],
+   "wheres": [
+    "html[data-motion]"
+   ]
+  },
+  {
+   "check": "moment-none",
+   "where": "(the page)",
+   "msg": "a software page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+   "fix": "deal one (moments.mjs pick --page software) and mount it in its own section",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "moment-none"
+   ],
+   "wheres": [
+    "(the page)"
+   ]
+  },
+  {
+   "check": "hero-screen",
+   "where": "main#main > div.row \"Engineering overviewNew repair\"",
+   "msg": "the hero ends at 140px on a 900px screen, 760px above the fold: it ends at the fold, 1px either way (SR-1)",
+   "fix": "make the hero exactly one screen (height: 100svh, its content fitted inside), never taller or shorter",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "hero-screen"
+   ],
+   "wheres": [
+    "main#main > div.row \"Engineering overviewNew repair\""
+   ]
+  },
+  {
+   "check": "hero-screen",
+   "where": "main#main > div:nth-of-type(2) \"Live repair data unavailable. Reconnect\"",
+   "msg": "742px of the next section shows on the first screen (from 158px on a 900px screen): nothing below the hero shows at load (SR-1)",
+   "fix": "end the hero at the fold so nothing of the next section shows at load (hero height: 100svh)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "hero-screen"
+   ],
+   "wheres": [
+    "main#main > div:nth-of-type(2) \"Live repair data unavailable. Reconnect\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "main#main > div:nth-of-type(2) \"Live repair data unavailable. Reconnect\"",
+   "msg": "the section is 40px tall (0 screens), 860px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "main#main > div:nth-of-type(2) \"Live repair data unavailable. Reconnect\"",
+    "main#main > div.columns.operations \"Repair workflowArchitecture demoScenario\"",
+    "main#main > div.row \"Engineering overviewNew repair\""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "main#main > div.row > h1 \"Engineering overview\"",
+   "msg": "the screen at scroll 0px (stride 0) shows 42px of section 1 and the heading of section 1 whole and the content of 3 sections, over 24px each beside section 3: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "main#main > div.row > h1 \"Engineering overview\"",
+    "main#main > div.row \"Engineering overviewNew repair\"",
+    "main#main > div:nth-of-type(2) \"Live repair data unavailable. Reconnect\"",
+    "main#main > div.columns.operations \"Repair workflowArchitecture demoScenario\""
+   ]
+  },
+  {
+   "check": "one-heading",
+   "where": "div:nth-of-type(2) > section:nth-of-type(1) > div.row > h2 \"Infrastructure\"",
+   "msg": "the section holds 3 h2 headings: one per section, first in its .wrap (SR-5)",
+   "fix": "give each section one h2, first in its .wrap, and the hero only its h1",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-heading"
+   ],
+   "wheres": [
+    "div:nth-of-type(2) > section:nth-of-type(1) > div.row > h2 \"Infrastructure\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div#root > div.shell > div.body > header \"GitpilotWorkspace /OverviewSearch Ctrl+K\"",
+   "msg": "the nav's content runs 287px from the left and 43px from the right (read from its outermost blocks: no .wrap): the page's container starts at 278px; 287 and 43px are not one margin; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+   "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div#root > div.shell > div.body > header \"GitpilotWorkspace /OverviewSearch Ctrl+K\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "main#main > div.row \"Engineering overviewNew repair\"",
+   "msg": "the content of section 1 runs 278px from the left and 34px from the right (read from its outermost blocks: no .wrap): 278 and 34px are not one margin; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+   "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "main#main > div.row \"Engineering overviewNew repair\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "main#main > div.columns.operations \"Repair workflowArchitecture demoScenario\"",
+   "msg": "the content of section 3 runs 278px from the left and 34px from the right (read from its outermost blocks: no .wrap): 278 and 34px are not one margin; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+   "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "main#main > div.columns.operations \"Repair workflowArchitecture demoScenario\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div#root \"Skip to contentGitpilotOverviewRepair Wo\"",
+   "msg": "a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div#root \"Skip to contentGitpilotOverviewRepair Wo\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "span#recharts_measurement_span \"Shopping Cart\"",
+   "msg": "a <span> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (and 3 more like it: \"Engineering overviewNew \", \"Live repair data unavail\", \"Repair workflowArchitect\") (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "span#recharts_measurement_span \"Shopping Cart\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div:nth-of-type(2) > section:nth-of-type(1) > div.row > h2 \"Infrastructure\"",
+   "msg": "the h2 starts 710px right of the container's left: every h1 and h2 starts on it, 2px either way (SR-6)",
+   "fix": "start the text on the container's left, or on the one split line every split shares",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div:nth-of-type(2) > section:nth-of-type(1) > div.row > h2 \"Infrastructure\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div:nth-of-type(2) > section:nth-of-type(2) > div.row > h2 \"Controlled baseline\"",
+   "msg": "the h2 starts 710px right of the container's left: every h1 and h2 starts on it, 2px either way (and 3 more like it: x 381, x 302, \"Repair workflow\") (SR-6)",
+   "fix": "start the text on the container's left, or on the one split line every split shares",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div:nth-of-type(2) > section:nth-of-type(2) > div.row > h2 \"Controlled baseline\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "main#main > div.columns.operations > div:nth-of-type(1) > section.flow \"Repair workflowArchitecture demoScenario\"",
+   "msg": "a box over half the container wide runs 278-968px, not on the container's lines at 278-1406px (SR-6)",
+   "fix": "run the picture or box from the container's left line to its right line, or put it in a row or a split",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "main#main > div.columns.operations > div:nth-of-type(1) > section.flow \"Repair workflowArchitecture demoScenario\""
+   ]
+  },
+  {
+   "check": "row-lines",
+   "where": "div.columns.operations > div:nth-of-type(1) > section.flow > div.previewFlow \"AnalysisPlanningCoding\"",
+   "msg": "a row of 3 items: its first item starts at 302px, the container's left line at 278px; its last item ends at 944px, the container's right line at 1406px (2px either way) (SR-7)",
+   "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "div.columns.operations > div:nth-of-type(1) > section.flow > div.previewFlow \"AnalysisPlanningCoding\""
+   ]
+  },
+  {
+   "check": "hero-fill",
+   "where": "main#main > div:nth-of-type(2) \"Live repair data unavailable. Reconnect\"",
+   "msg": "the next section shows on the first screen: it starts at 184px on a 844px screen (the hero ends at 166px)",
+   "fix": "let the hero fill the first screen alone (min-height: 100svh, less above it): nothing of the next section on load",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "hero-fill"
+   ],
+   "wheres": [
+    "main#main > div:nth-of-type(2) \"Live repair data unavailable. Reconnect\""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "div.columns.operations h2 \"Infrastructure\"",
+   "msg": "starts at x 987.9; the lines are 277.8 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "div.columns.operations h2 \"Infrastructure\""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "div.columns.operations h2 \"Controlled baseline\"",
+   "msg": "starts at x 987.9; the lines are 277.8 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "div.columns.operations h2 \"Controlled baseline\""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "div.columns.operations p \"5 of 5 repairs passed on the fir\"",
+   "msg": "starts at x 987.9; the lines are 277.8 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "div.columns.operations p \"5 of 5 repairs passed on the fir\""
+   ]
+  }
+ ],
+ "waived": [],
+ "warnCount": 14,
+ "at": "2026-12-14T01:46:04.377Z",
+ "openTold": true
+}

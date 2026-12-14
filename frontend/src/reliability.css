@@ -1,0 +1,164 @@
+.reliability {
+  margin: 24px 0;
+  padding: 24px 0 0;
+  border-block: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.reliability h2 {
+  margin: 5px 0;
+  font-size: 1.45rem;
+  letter-spacing: -0.035em;
+}
+.switcher {
+  display: flex;
+  gap: 3px;
+  border: 1px solid var(--line);
+  padding: 3px;
+  border-radius: 11px;
+  background: var(--surface);
+}
+.switcher button {
+  border: 0;
+  min-height: 35px;
+}
+.evidence {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 4%;
+  align-items: center;
+  margin: 20px 0;
+}
+.matrix {
+  display: grid;
+  gap: 10px;
+}
+.outcomes {
+  display: grid;
+  grid-template-columns: 68px repeat(5, 1fr) 45px;
+  align-items: center;
+  gap: 6px;
+}
+.outcomes button {
+  padding: 0;
+  min-height: 46px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  gap: 4px;
+}
+.outcomes .passed {
+  background: var(--mint);
+  color: var(--pine);
+}
+.outcomes .missed,
+.outcomes .missed:hover:not(:disabled) {
+  background: var(--rose);
+  color: var(--red);
+}
+.outcomes button[aria-pressed="true"] {
+  border-color: currentColor;
+}
+.outcomes b {
+  text-align: right;
+  font-size: 1.3rem;
+}
+.caseReadout {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 14px 0 8px;
+}
+.timings {
+  padding-left: 8%;
+  border-left: 1px solid var(--line);
+}
+.duration {
+  display: grid;
+  grid-template-columns: 88px 1fr 72px;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0;
+  font-size: 13px;
+}
+.duration b {
+  text-align: right;
+}
+.duration i {
+  height: 12px;
+  background: var(--wire);
+  transform-origin: left;
+  animation: trace 0.35s;
+}
+.duration + .duration i {
+  background: var(--pine);
+}
+.lane {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  align-items: center;
+  margin: 5px 0;
+}
+.lane > div {
+  height: 44px;
+  position: relative;
+  background: var(--surface);
+}
+.lane button {
+  position: absolute;
+  height: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  background: var(--mint);
+  color: var(--pine);
+  border-radius: 4px;
+  padding: 0;
+}
+.lane button[aria-pressed="true"] {
+  color: var(--surface);
+  background: var(--pine);
+}
+.axis {
+  display: flex;
+  justify-content: space-between;
+  margin-left: 84px;
+}
+@media (max-width: 1130px) {
+  .evidence {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .timings {
+    padding: 16px 0 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+  .lane button span {
+    display: none;
+  }
+}
+@media (max-width: 620px) {
+  .outcomes {
+    grid-template-columns: 54px repeat(5, 1fr) 32px;
+    gap: 3px;
+  }
+  .outcomes button {
+    flex-direction: column;
+    font-size: 11px;
+    gap: 0;
+  }
+  .outcomes b {
+    font-size: 1rem;
+  }
+  .switcher button {
+    min-height: 44px;
+  }
+  .axis {
+    margin: 0;
+  }
+  .caseReadout b {
+    width: 100%;
+  }
+  .lane {
+    grid-template-columns: 72px 1fr;
+  }
+}

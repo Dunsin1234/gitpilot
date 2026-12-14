@@ -1,0 +1,140 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DevPilot AI · Repair concepts</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pacifico&amp;display=swap"><style>
+*{box-sizing:border-box}body{margin:0;--bg:#101216;--panel:#16191e;--line:#2a2f37;--fg:#edeff2;--dim:#a1aab6;--a:#75dac4;--good:#85dfac;--bad:#ff9999;background:var(--bg);color:var(--fg);font:14px/1.55 "Segoe UI",system-ui,sans-serif}
+body.B{--bg:#191815;--panel:#211f1c;--line:#393733;--a:#f5bc78;--dim:#bcb4a6;--fg:#faf3e7}
+body.C{--bg:#0a111e;--panel:#101b2c;--line:#29384f;--a:#88bcff;--dim:#a2b3ca;font:13px/1.55 Consolas,monospace}
+body.light{--bg:#fafafa;--panel:white;--line:#d6dbe1;--fg:#191e27;--dim:#525e6e;--a:#006654;--good:#096334;--bad:#a42132}
+.B.light{--bg:#faf6ed;--a:#8c4913}.C.light{--bg:#eff5fc;--a:#1653a4}
+header,nav,.row,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,nav,footer{padding:12px 3%;border-bottom:1px solid var(--line)}nav{justify-content:center;gap:4px;background:var(--panel)}
+button,select{font:inherit;color:var(--dim);background:transparent;border:1px solid transparent;cursor:pointer;padding:8px 13px;border-radius:5px}
+button:hover,button[aria-pressed=true]{color:var(--a);background:color-mix(in srgb,var(--a) 9%,transparent)}button:focus-visible,select:focus-visible{outline:2px solid var(--a)}
+select{background:var(--panel);color:var(--fg);border-color:var(--line)}
+b{font:650 17px "Segoe UI",sans-serif;letter-spacing:-.6px}svg{color:var(--a)}small,label,footer{font:12px/1.6 Consolas,monospace;color:var(--dim)}label{letter-spacing:1.35px;text-transform:uppercase}
+.end{margin-left:auto}em{color:var(--a);font-style:normal}p{color:var(--dim);max-width:64ch;margin:8px 0 23px;font-size:15px}
+h1{font-size:30px;letter-spacing:-1.1px;line-height:1.15;margin:14px 0}main{min-width:0;padding:clamp(18px,3.5vw,56px)}
+aside{padding:32px 16px;background:var(--panel);border-right:1px solid var(--line)}aside label{padding-left:12px}aside button{display:flex;align-items:center;text-align:left;width:100%;margin-top:8px;padding:13px 10px;gap:10px}aside small{margin-left:auto}
+.A article{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:calc(100vh - 125px)}
+section{border:1px solid var(--line);min-width:0;background:var(--panel);margin:18px 0;overflow:hidden;border-radius:6px}
+section .row{border-bottom:1px solid var(--line);padding:13px 17px;font:13px Consolas,monospace}
+pre{margin:0;overflow:auto;padding:14px 0;font:14px/2 Consolas,"Liberation Mono",monospace;tab-size:4}
+code{display:block;min-width:max-content;padding:0 18px;font:inherit}i{display:inline-block;width:46px;color:var(--dim);font:12px Consolas,monospace;user-select:none}
+.add,.del{color:var(--good);background:color-mix(in srgb,currentColor 9%,transparent)}.del{color:var(--bad)}.hunk{color:var(--dim)}strong{color:var(--a);font-weight:500}
+footer{border-top:1px solid var(--line);border-bottom:0;padding:14px 0;gap:24px}
+.B main{max-width:1060px;margin:auto}.B h1{font:normal clamp(39px,5vw,68px)/1.05 Georgia,serif;letter-spacing:-2px}.B p{font:19px/1.55 Georgia,serif}.B section{border-width:1px 0;border-radius:0}.B .intro{display:grid;grid-template-columns:1fr 250px;gap:32px;align-items:center}.B footer{display:grid;gap:6px;border:0;border-left:1px solid var(--line);padding-left:24px}
+.C main{padding:24px 3%}.C section,.C button{border-radius:0}.C h1{font-size:24px}.split{display:grid;grid-template-columns:54fr 46fr;gap:14px}.C pre{font-size:13px}.C footer{border:1px solid var(--line);padding:12px}.bars{display:flex;gap:6px;align-items:flex-end;height:110px;margin:18px 0 24px}.bars button{flex:1;min-width:0;display:grid;align-content:end;gap:4px;padding:4px;height:100%}.bars span{background:var(--line);border-top:2px solid var(--dim)}.bars [aria-pressed=true] span{background:var(--a)}
+@media(max-width:980px){.split{display:block}.A article{display:block}aside{padding:10px;display:flex;overflow:auto}aside button{width:auto;white-space:nowrap;margin:0}aside label{display:none}}
+@media(max-width:680px){.B .intro{display:block}.B footer{border:0;padding:0}header small{display:none}button,select{min-height:44px;padding:6px 8px}nav{font-size:12px}footer{gap:10px}pre{font-size:12px}section .row{font-size:12px}.bars{font-size:11px}.bars button{padding:0}i{width:26px}code{padding:0 8px}}
+@media(prefers-reduced-motion:no-preference){button{transition:background .15s,color .15s}main{animation:enter .18s ease-out}@keyframes enter{from{opacity:.65;transform:translateY(3px)}}}
+.D{--bg:#f7f9fa;--panel:#fff;--fg:#152235;--line:#dfe6ec;--dim:#59697c;--a:#11623d;--good:#11623d;--bad:#a12b39;font:15px/1.55 "Segoe UI",system-ui,sans-serif}
+.D.light{--bg:#111816;--panel:#19221f;--fg:#edf6f1;--line:#33423d;--dim:#adc1b7;--a:#91e0b5;--good:#91e0b5;--bad:#ffaaa8}
+.D>header,.D>nav{display:none}.D article{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+.D aside{display:flex;flex-direction:column;gap:6px;padding:18px;background:var(--panel)}
+.D aside button{margin:0;gap:14px;padding:11px 16px;border-radius:13px;color:var(--fg);font-weight:500}
+.D button[aria-pressed=true]{background:color-mix(in srgb,var(--a) 15%,var(--panel));color:var(--a)}
+.D svg{color:inherit}.D .logo{font:38px/1.6 Pacifico,"Segoe Script","Brush Script MT",cursive;color:var(--a);letter-spacing:-1.5px;margin:0 0 30px 10px}
+.D aside select{width:100%;border-radius:12px;margin-top:8px}.D main{width:100%;max-width:1280px;margin:0 auto;padding:clamp(22px,4vw,64px)}
+.D h1{font:500 clamp(32px,3.5vw,50px)/1.18 "Segoe UI",system-ui;letter-spacing:-1.8px;margin:6px 0 12px}
+.D .lead{color:var(--dim);font-weight:350}.D section{border-radius:17px;box-shadow:0 2px 4px #17314506;margin:0}
+.D .summary{display:grid;grid-template-columns:1fr 1fr 1fr;margin:16px 0 32px;padding:22px 0}
+.summary div{padding:0 26px;color:var(--dim)}.summary div+div{border-left:1px solid var(--line)}.summary b{display:block;font-size:27px;color:var(--fg);margin-top:6px}
+.D .cases{width:100%;display:grid;grid-template-columns:1.3fr 1fr .7fr .5fr 24px;align-items:center;text-align:left;padding:17px 24px;border-radius:0;color:var(--fg);border-bottom:1px solid var(--line)}
+.D .cases:last-child{border:0}.D .cases span:last-child{text-align:right}.D .cases span:nth-child(4){text-align:right}.D .cases em{font-size:13px}.D h2{font-size:19px;font-weight:600;letter-spacing:-.4px}
+.D .track{height:5px;background:var(--line);border-radius:4px;overflow:hidden;margin-right:20%}.track span{display:block;height:100%;background:#64af89}
+.D .toolbar{margin:24px 0 12px}.D .toolbar button{border-radius:10px}.D small{font:14px "Segoe UI",system-ui}.D .push{margin-top:auto}
+@media(max-width:860px){.D article{display:block}.D aside{display:grid;grid-template-columns:1fr 1fr;border:0;border-bottom:1px solid var(--line);padding:12px}.D .logo{margin:0 8px;font-size:30px}.D aside button{padding:8px;font-size:14px;gap:6px}.D .push{margin:0}.D aside select{grid-column:2;grid-row:1;margin:0;align-self:center}.D .summary div{padding:0 10px;font-size:12px}.D .summary b{font-size:20px}.D .cases{padding:14px;grid-template-columns:1fr auto;font-size:14px}.D .track,.D .cases em{display:none}.D .cases span:last-child{display:none}.D .summary{padding:16px 0}.D h1{letter-spacing:-1px}}
+</style>
+<nav aria-label="Concepts"><button onclick="location.hash='A'">A · Alloy</button><button onclick="location.hash='B'">B · Folio</button><button onclick="location.hash='C'">C · Relay</button><button onclick="location.hash='D'">D · Gitpilot</button></nav>
+<header><svg width="26" height="26" viewBox="0 0 26 26" fill="currentColor" aria-hidden="true"><path d="M1 3H12L22 13 12 23H1L11 13Z M17 3H22L26 7V12Z"/></svg><b>DevPilot AI</b><small> / Repair workspace</small><small class=end>Controlled benchmark · Saved run</small><button id=theme onclick="light=!light;render()"></button></header>
+<article></article>
+<script>
+const data=[
+  {
+    "name": "Shopping Cart",
+    "status": "awaiting_human_review",
+    "success": true,
+    "attempts": 1,
+    "latency": 8.68,
+    "tests_executed": 6,
+    "patch": "--- a/buggy_cart.py\n+++ b/buggy_cart.py\n@@ -1,7 +1,7 @@\n def calculate_total(prices):\n     total = sum(prices)\n \n-    return total + 10\n+    return total\n \n \n def apply_discount(total, percentage):\n",
+    "test_output": "test_discount (__main__.CartTests.test_discount) ... ok\ntest_empty_cart (__main__.CartTests.test_empty_cart) ... ok\ntest_multiple_items (__main__.CartTests.test_multiple_items) ... ok\ntest_remove_item (__main__.CartTests.test_remove_item) ... ok\ntest_single_item (__main__.CartTests.test_single_item) ... ok\ntest_zero_price (__main__.CartTests.test_zero_price) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.001s\n\nOK\n"
+  },
+  {
+    "name": "Binary Search",
+    "status": "awaiting_human_review",
+    "success": true,
+    "attempts": 1,
+    "latency": 9.227,
+    "tests_executed": 6,
+    "patch": "--- a/binary_search.py\n+++ b/binary_search.py\n@@ -2,7 +2,7 @@\n     left = 0\n     right = len(nums) - 1\n \n-    while left \u003c right:\n+    while left \u003c= right:\n         mid = (left + right) // 2\n \n         if nums[mid] == target:\n",
+    "test_output": "test_case_0 (__main__.RegressionTests.test_case_0) ... ok\ntest_case_1 (__main__.RegressionTests.test_case_1) ... ok\ntest_case_2 (__main__.RegressionTests.test_case_2) ... ok\ntest_case_3 (__main__.RegressionTests.test_case_3) ... ok\ntest_case_4 (__main__.RegressionTests.test_case_4) ... ok\ntest_case_5 (__main__.RegressionTests.test_case_5) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.001s\n\nOK\n"
+  },
+  {
+    "name": "Duplicate Removal",
+    "status": "awaiting_human_review",
+    "success": true,
+    "attempts": 1,
+    "latency": 9.856,
+    "tests_executed": 6,
+    "patch": "--- a/deduplicate.py\n+++ b/deduplicate.py\n@@ -1,2 +1,2 @@\n def remove_duplicates(nums):\n-    return sorted(set(nums))\n+    return list(dict.fromkeys(nums))\n",
+    "test_output": "test_case_0 (__main__.RegressionTests.test_case_0) ... ok\ntest_case_1 (__main__.RegressionTests.test_case_1) ... ok\ntest_case_2 (__main__.RegressionTests.test_case_2) ... ok\ntest_case_3 (__main__.RegressionTests.test_case_3) ... ok\ntest_case_4 (__main__.RegressionTests.test_case_4) ... ok\ntest_case_5 (__main__.RegressionTests.test_case_5) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.001s\n\nOK\n"
+  },
+  {
+    "name": "Merge Intervals",
+    "status": "awaiting_human_review",
+    "success": true,
+    "attempts": 1,
+    "latency": 10.464,
+    "tests_executed": 6,
+    "patch": "--- a/intervals.py\n+++ b/intervals.py\n@@ -6,8 +6,8 @@\n     merged = [intervals[0][:]]\n \n     for start, end in intervals[1:]:\n-        if start \u003c merged[-1][1]:\n-            merged[-1][1] = end\n+        if start \u003c= merged[-1][1]:\n+            merged[-1][1] = max(merged[-1][1], end)\n         else:\n             merged.append([start, end])\n \n",
+    "test_output": "test_case_0 (__main__.RegressionTests.test_case_0) ... ok\ntest_case_1 (__main__.RegressionTests.test_case_1) ... ok\ntest_case_2 (__main__.RegressionTests.test_case_2) ... ok\ntest_case_3 (__main__.RegressionTests.test_case_3) ... ok\ntest_case_4 (__main__.RegressionTests.test_case_4) ... ok\ntest_case_5 (__main__.RegressionTests.test_case_5) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.001s\n\nOK\n"
+  },
+  {
+    "name": "Average Calculation",
+    "status": "awaiting_human_review",
+    "success": true,
+    "attempts": 1,
+    "latency": 9.534,
+    "tests_executed": 6,
+    "patch": "--- a/statistics_utils.py\n+++ b/statistics_utils.py\n@@ -1,2 +1,4 @@\n def average(nums):\n+    if not nums:\n+        return 0\n     return sum(nums) / len(nums)\n",
+    "test_output": "test_case_0 (__main__.RegressionTests.test_case_0) ... ok\ntest_case_1 (__main__.RegressionTests.test_case_1) ... ok\ntest_case_2 (__main__.RegressionTests.test_case_2) ... ok\ntest_case_3 (__main__.RegressionTests.test_case_3) ... ok\ntest_case_4 (__main__.RegressionTests.test_case_4) ... ok\ntest_case_5 (__main__.RegressionTests.test_case_5) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.005s\n\nOK\n"
+  }
+];
+const notes=['Cart totals include an unexpected $10 charge. Return only the sum of item prices.','The search skips the final candidate when both bounds meet.','Removing duplicates changes the original order of the items.','Touching intervals stay separate and nested intervals can shorten the result.','An empty list triggers division by zero.']
+let idx=0,light=false,tests=false
+const escapeText=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+function pick(n){idx=Number(n);render()}
+function render(){
+const mode=['A','B','C'].includes(location.hash.slice(1))?location.hash.slice(1):'D',a=mode==='A',c=mode==='C',r=data[idx],file=r.patch.split('\n')[0].slice(6)
+document.body.className=mode+(light?' light':'')
+document.querySelector('#theme').textContent=light?'Dark mode':'Light mode'
+document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.textContent.startsWith(mode)))
+let line=Number(r.patch.match(/@@ -(\d+)/)[1])
+const diff=r.patch.trimEnd().split('\n').slice(2).map(l=>{
+let t=({'+':'add','-':'del','@':'hunk'})[l[0]]||''
+return '<code class="'+t+'"><i>'+(t==='hunk'?'':t==='add'?'·':line++)+'</i>'+escapeText(l).replace(/\b(def|if|while|return|else|not)\b/g,'<strong>$1</strong>')+'</code>'}).join('')
+const patch='<section><div class=row>'+file+'<small class=end>Proposed patch</small></div><pre tabindex="0">'+diff+'</pre></section>'
+const output='<section><div class=row>Regression tests <em class=end>'+r.tests_executed+' passed</em></div><pre tabindex="0">'+escapeText(r.test_output.trim()).split('\n').map(l=>'<code>'+l.replace(/ok$/,'<strong>ok</strong>')+'</code>').join('')+'</pre></section>'
+const meta='<footer><em>Awaiting human review</em><span>Attempt '+r.attempts+' / 3</span><span>'+r.latency.toFixed(2)+' s elapsed</span><span>'+r.tests_executed+' tests passed</span></footer>'
+const select='<select aria-label="Repair case" onchange="pick(this.value)">'+data.map((d,j)=>'<option value="'+j+'" '+(idx===j?'selected':'')+'>'+d.name+'</option>').join('')+'</select>'
+document.title=mode==='D'?'Gitpilot · Workspace':'DevPilot AI · Concepts';if(mode==='D')return gitpilot(r,select,patch,output);const title='<div><h1>'+r.name+'</h1><p>'+notes[idx]+'</p></div>'
+const list='<aside><label>Repair cases</label>'+data.map((d,j)=>'<button aria-pressed="'+(idx===j)+'" onclick="pick('+j+')"><em>0'+(j+1)+'</em>'+d.name+'<small>'+d.latency.toFixed(2)+'s</small></button>').join('')+'</aside>'
+const bars='<div class=bars>'+data.map((d,j)=>'<button aria-label="'+d.name+' '+d.latency+' seconds" aria-pressed="'+(idx===j)+'" onclick="pick('+j+')">'+d.latency.toFixed(2)+'s<span style="height:'+d.latency*5+'px"></span>0'+(j+1)+'</button>').join('')+'</div>'
+const tabs='<div class=row><button aria-pressed="'+!tests+'" onclick="tests=false;render()">Patch</button><button aria-pressed="'+tests+'" onclick="tests=true;render()">Test output</button></div>'
+document.querySelector('article').innerHTML=(a?list:'')+'<main><div class=row><label>'+(a?'Repair':c?'Latency by case':'Review brief')+' / 0'+(idx+1)+'</label>'+(a?'<em class=end>Awaiting human review</em>':'<div class=end>'+select+'</div>')+'</div>'+(a?title+tabs+(tests?output:patch)+meta.replace('<em>Awaiting human review</em>',''):c?bars+title+meta+'<div class=split>'+patch+output+'</div>':'<div class=intro>'+title+meta+'</div>'+patch+output)+'</main>'
+}
+let view='Overview'
+function changeView(v){view=v;render()}
+function gitpilot(r,select,patch,output){
+const overview=view==='Overview'
+const icon=d=>'<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none"><path d="'+d+'"/></svg>'
+const link=(v,d)=>'<button aria-pressed="'+(view===v)+'" onclick="changeView(this.textContent)">'+icon(d)+v+'</button>'
+const rail='<aside><div class="logo">Gitpilot</div>'+link('Overview','M3 10L12 3 21 10V21H15V14H9V21H3Z')+link('Repair workspace','M8 6L2 12 8 18M16 6L22 12 16 18M14 3L10 21')+link('Test results','M5 3H19V21H5ZM8 12L11 15 16 9')+'<button class="push" onclick="light=!light;render()">'+icon('M20 15A9 9 0 0 1 9 4A9 9 0 1 0 20 15Z')+(light?'Light':'Dark')+' mode</button><select aria-label="Compare concepts" onchange="location.hash=this.value"><option value="D">D · Gitpilot</option><option value="A">A · Alloy</option><option value="B">B · Folio</option><option value="C">C · Relay</option></select></aside>'
+const times=data.map(d=>d.latency).sort((a,b)=>a-b)
+const rows=data.map((d,j)=>'<button class="cases" onclick="idx='+j+';changeView(\'Repair workspace\')"><span>'+d.name+'</span><span class="track"><span style="width:'+100*d.latency/times.at(-1)+'%"></span></span><em>For review</em><span>'+d.latency.toFixed(2)+' s</span><span>→</span></button>').join('')
+const home='<h1><span class="lead">Repair </span>overview</h1><p>Saved results from five controlled repair cases.</p><section class="summary"><div>First attempt<b>'+data.filter(d=>d.success&&d.attempts===1).length+' / '+data.length+'</b></div><div>Tests passed<b>'+data.reduce((n,d)=>n+d.tests_executed,0)+'</b></div><div>Median time<b>'+times[2].toFixed(2)+' s</b></div></section><div class="row"><h2>Repair cases</h2><small class="end">Execution time</small></div><section>'+rows+'</section>'
+const detail='<div class="row"><small>Saved benchmark</small><div class="end">'+select+'</div></div><h1>'+r.name+'</h1><p>'+notes[idx]+'</p><div class="row"><em>Awaiting human review</em><small>Attempt '+r.attempts+' · '+r.latency.toFixed(2)+' s</small></div><div class="row toolbar"><button aria-pressed="'+(view==='Repair workspace')+'" onclick="changeView(\'Repair workspace\')">Patch</button><button aria-pressed="'+(view==='Test results')+'" onclick="changeView(\'Test results\')">Tests ('+r.tests_executed+')</button></div>'+(view==='Test results'?output:patch)
+document.querySelector('article').innerHTML=rail+'<main>'+(overview?home:detail)+'</main>'
+}
+window.onhashchange=render;render()
+</script></html>

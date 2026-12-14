@@ -1,0 +1,1531 @@
+<!doctype html>
+<html lang="en" data-type="software" data-theme="Light" data-density="Comfortable" data-motion="System" style="--code: 14px;"><head>
+    <script type="module">import { injectIntoGlobalHook } from "/@react-refresh";
+injectIntoGlobalHook(window);
+window.$RefreshReg$ = () => {};
+window.$RefreshSig$ = () => (type) => type;</script>
+
+    <script type="module" src="/@vite/client"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Gitpilot engineering workspace for repository analysis and review of proposed patches.">
+    <meta name="page-type" content="software">
+    <meta name="site-kind" content="software">
+    <title>Overview · Gitpilot</title>
+  <style type="text/css" data-vite-dev-id="/home/admin123/projects/devpilot-ai/frontend/src/index.css">* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+:root {
+  font:
+    14px/1.55 "Segoe UI",
+    system-ui,
+    sans-serif;
+  --bg: #f6f8f9;
+  --surface: white;
+  --ink: #142034;
+  --muted: #57677a;
+  --line: #dce4e8;
+  --pine: #11643e;
+  --mint: #dcefe4;
+  --red: #a22c36;
+  --rose: #ffecec;
+  --pad: 23px;
+  --gap: 20px;
+  --code: 14px;
+}
+:root[data-theme="Dark"] {
+  color-scheme: dark;
+  --bg: #0b1713;
+  --surface: #12251e;
+  --ink: #eef6f1;
+  --muted: #abc1b6;
+  --line: #30483d;
+  --pine: #89dab0;
+  --mint: #1c4333;
+  --red: #ffaaaa;
+  --rose: #48252a;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="System"] {
+    color-scheme: dark;
+    --bg: #0b1713;
+    --surface: #12251e;
+    --ink: #eef6f1;
+    --muted: #abc1b6;
+    --line: #30483d;
+    --pine: #89dab0;
+    --mint: #1c4333;
+    --red: #ffaaaa;
+    --rose: #48252a;
+  }
+}
+:root[data-density="Compact"] {
+  --pad: 15px;
+  --gap: 12px;
+  font-size: 13px;
+}
+body,
+h1,
+h2,
+h3,
+p,
+ol {
+  margin: 0;
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+button,
+select,
+input,
+textarea,
+a {
+  font: inherit;
+  color: inherit;
+  accent-color: var(--pine);
+}
+button,
+select,
+input,
+textarea,
+.primary {
+  border-radius: 8px;
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+button,
+.primary,
+a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  transition:
+    background 0.16s,
+    color 0.16s,
+    transform 0.16s;
+}
+a,
+strong,
+.success {
+  color: var(--pine);
+}
+button,
+a,
+select,
+summary {
+  cursor: pointer;
+  font-weight: 500;
+}
+button:hover:not(:disabled),
+nav a:hover,
+button[aria-pressed="true"],
+.history a:hover,
+.history a[aria-current="true"],
+dialog button:hover {
+  color: var(--pine);
+  background: var(--mint);
+}
+a:hover {
+  text-decoration: underline;
+}
+button:active,
+.primary:active {
+  transform: translateY(1px);
+}
+button:disabled {
+  cursor: default;
+}
+.primary,
+.primary:hover:not(:disabled) {
+  background: var(--pine);
+  color: var(--surface);
+  border-color: transparent;
+  padding: 9px 16px;
+  font-weight: 600;
+}
+.primary:hover {
+  filter: brightness(1.13);
+  text-decoration: none;
+}
+.primary:disabled {
+  opacity: 0.65;
+}
+svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.75;
+  flex-shrink: 0;
+}
+a svg {
+  width: 16px;
+}
+:focus-visible {
+  outline: 3px solid var(--pine);
+  outline-offset: 2px;
+}
+.skip {
+  position: fixed;
+  top: -60px;
+  z-index: 20;
+  background: var(--surface);
+  padding: 10px;
+}
+.skip:focus {
+  top: 4px;
+}
+.shell {
+  display: grid;
+  grid-template-columns: 244px 1fr;
+  transition: grid-template-columns 0.22s;
+}
+aside {
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+  height: 100dvh;
+  position: sticky;
+  top: 0;
+  padding: 14px;
+  overflow: auto;
+}
+.logo {
+  font:
+    34px/1.65 Pacifico,
+    cursive;
+  letter-spacing: -1px;
+  padding-left: 12px;
+}
+.logo:hover {
+  text-decoration: none;
+}
+aside button,
+header button {
+  border: 0;
+  background: none;
+  color: var(--muted);
+}
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 36px;
+  min-height: calc(100dvh - 126px);
+}
+nav a {
+  position: relative;
+  isolation: isolate;
+  justify-content: flex-start;
+  gap: 13px;
+  color: var(--ink);
+  padding: 12px 14px;
+  border-radius: 11px;
+  white-space: nowrap;
+}
+nav svg {
+  width: 19px;
+  height: 19px;
+}
+nav a:last-child {
+  margin-top: auto;
+}
+nav a.active {
+  color: var(--pine);
+  font-weight: 650;
+}
+nav i {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--mint);
+  border-radius: inherit;
+}
+header,
+.row,
+.tools,
+.service,
+.setting,
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.row,
+.setting,
+.service {
+  justify-content: space-between;
+}
+.row,
+.tools {
+  flex-wrap: wrap;
+}
+.tools {
+  gap: 6px;
+}
+header {
+  height: 64px;
+  padding: 0 3vw;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  font-weight: 500;
+}
+.search {
+  margin-left: auto;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  padding: 6px 10px;
+}
+kbd {
+  font-size: 11px;
+  margin-left: 26px;
+}
+.ready,
+.service span {
+  font-size: 13px;
+  text-transform: capitalize;
+  color: var(--muted);
+}
+.ready i,
+.service i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ba823a;
+}
+.service i {
+  margin-right: 7px;
+}
+i.ok {
+  background: #23a56e;
+}
+i.bad {
+  background: #da5363;
+}
+.mobile {
+  display: none;
+}
+main {
+  padding: clamp(20px, 3vw, 55px);
+  max-width: 1940px;
+  margin: auto;
+}
+h1 {
+  font-weight: 350;
+  font-size: clamp(26px, 2.6vw, 40px);
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+  color: var(--muted);
+}
+h1 b {
+  color: var(--ink);
+  font-weight: 550;
+}
+h2 {
+  font-size: 1.28rem;
+  letter-spacing: -0.025em;
+  font-weight: 620;
+}
+h3 {
+  font-size: 1rem;
+  margin: 15px 0;
+}
+small,
+.crumb,
+p {
+  color: var(--muted);
+}
+small {
+  display: block;
+  font-size: 0.91rem;
+}
+p {
+  margin: 10px 0 16px;
+}
+section,
+.metrics {
+  margin-top: var(--gap);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 14px;
+  padding: var(--pad);
+  box-shadow: 0 2px 4px #10291b04;
+}
+.columns,
+.work,
+.inspect {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(325px, 1fr);
+  gap: var(--gap);
+  align-items: start;
+}
+.metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  justify-content: space-between;
+}
+.metrics b {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+.service,
+.test,
+.setting {
+  padding: calc(var(--pad) * 0.63) 0;
+  border-bottom: 1px solid var(--line);
+}
+.service:last-child,
+.setting:last-child {
+  border: 0;
+}
+.setting {
+  font-weight: 600;
+}
+.setting small {
+  font-weight: 400;
+  margin-top: 5px;
+}
+.flow {
+  background: linear-gradient(
+    115deg,
+    var(--surface) 54%,
+    color-mix(in srgb, var(--mint) 50%, var(--surface))
+  );
+}
+.flow .tools {
+  margin-top: 14px;
+}
+.rail {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 20px 0;
+  padding: 28px 0;
+}
+.rail button {
+  position: relative;
+  flex-direction: column;
+  justify-content: flex-start;
+  font-size: 12px;
+  padding: 0 2px;
+  background: none !important;
+  border: 0;
+  line-height: 1.3;
+}
+.rail svg {
+  padding: 10px;
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  transition: background 0.24s;
+}
+.rail button:not(:nth-child(6)):not(:last-child):after {
+  content: "";
+  position: absolute;
+  left: calc(50% + 22px);
+  width: calc(100% - 44px);
+  top: 21px;
+  height: 1px;
+  background: var(--line);
+}
+.rail button:nth-child(7) {
+  grid-column: 3;
+}
+.rail button[aria-pressed="true"] svg,
+.rail button:hover svg {
+  background: var(--pine);
+  color: var(--surface);
+}
+.rail button[aria-pressed="true"]:after {
+  background: var(--pine);
+  animation: trace 0.5s;
+  transform-origin: left;
+}
+input,
+textarea {
+  width: 100%;
+}
+input[type="range"] {
+  padding: 0;
+  margin: 4px 0;
+  background: none;
+  cursor: pointer;
+}
+.bar {
+  display: grid;
+  grid-template-columns: 42% 1fr 54px;
+  width: 100%;
+  text-align: left;
+  padding: 9px 0;
+  border: 0;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.bar i,
+.compare i {
+  display: block;
+  background: #58aa83;
+  height: 7px;
+  border-radius: 4px;
+  animation: trace 0.4s;
+  transform-origin: left;
+}
+.compare i {
+  margin: 6px 0 17px;
+  height: 12px;
+}
+.compare i:first-child {
+  background: var(--muted);
+}
+.bars {
+  display: flex;
+  height: 110px;
+  align-items: end;
+  gap: 3px;
+  margin: 15px 0;
+}
+.bars a {
+  background: var(--pine);
+  width: 24px;
+  border-radius: 3px;
+  transition: height 0.3s;
+}
+.bars a:hover {
+  background: #58aa83;
+}
+.case {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  text-align: left;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 14px 10px;
+}
+.case > small {
+  flex: none;
+}
+.activity > a {
+  margin-top: 15px;
+}
+.work {
+  grid-template-columns: 230px 1fr;
+  gap: 0;
+  padding: 0;
+  min-height: 60vh;
+  align-items: stretch;
+}
+.history,
+.submit,
+.inspect > div {
+  padding: var(--pad);
+}
+.history {
+  padding: 14px;
+  border-right: 1px solid var(--line);
+  max-height: 78vh;
+  overflow: auto;
+}
+.history select {
+  width: 100%;
+  margin: 9px 0;
+}
+.history a {
+  display: block;
+  padding: 10px;
+  color: inherit;
+  border-radius: 8px;
+}
+.history a span {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.inspect {
+  grid-template-columns: minmax(0, 1fr) 225px;
+  gap: 0;
+  align-items: stretch;
+}
+.wide {
+  grid-template-columns: 1fr;
+}
+.context {
+  border-left: 1px solid var(--line);
+  font-size: 13px;
+}
+.context small {
+  margin-top: 11px;
+}
+.context h3 {
+  margin: 0;
+}
+.context .row {
+  margin-top: 18px;
+}
+.tabs {
+  gap: 3px;
+  overflow: auto;
+  margin: 12px 0;
+  border-bottom: 1px solid var(--line);
+  padding: 4px;
+}
+.tabs button {
+  border: 0;
+}
+.viewer select {
+  max-width: 100%;
+  flex: 1;
+  min-width: 115px;
+}
+.full {
+  position: fixed;
+  inset: 0;
+  padding: var(--pad);
+  background: var(--surface);
+  z-index: 7;
+  overflow: auto;
+}
+.scroll,
+pre,
+.prose,
+.topology {
+  margin: 14px 0;
+  padding: 12px;
+  background: var(--bg);
+  border-radius: 8px;
+  overflow: auto;
+}
+.prose,
+.topology {
+  white-space: pre-wrap;
+}
+.scroll {
+  padding: 0;
+}
+.hunk {
+  min-width: 100%;
+  width: max-content;
+}
+.line,
+.range,
+pre,
+.topology {
+  font:
+    var(--code)/1.9 Consolas,
+    monospace;
+  white-space: pre;
+}
+.topology {
+  white-space: pre-wrap;
+}
+.line,
+.pair {
+  display: flex;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.pair .line {
+  min-width: max-content;
+  border-right: 1px solid var(--line);
+}
+.line i,
+.line > span {
+  display: inline-block;
+  width: 36px;
+  text-align: center;
+  font-style: normal;
+  color: var(--muted);
+  user-select: none;
+}
+.line > span {
+  width: 22px;
+}
+.insert {
+  background: var(--mint);
+}
+.delete {
+  background: var(--rose);
+}
+.delete span,
+.error,
+[role="alert"] {
+  color: var(--red);
+}
+.range {
+  color: var(--muted);
+  padding: 6px 12px;
+}
+.hljs-keyword,
+.hljs-built_in {
+  color: var(--pine);
+  font-weight: 700;
+}
+.hljs-number,
+.hljs-string {
+  color: var(--red);
+}
+.timeline {
+  list-style: none;
+  padding: 0 0 0 8px;
+}
+.timeline li {
+  position: relative;
+  border-left: 1px solid var(--line);
+  padding: 0 0 18px 15px;
+  animation: appear 0.28s;
+}
+.timeline li:before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: -5px;
+  width: 9px;
+  height: 9px;
+  background: var(--pine);
+  border-radius: 50%;
+}
+.timeline li small {
+  margin: 2px 0;
+}
+details,
+[role="alert"],
+form label {
+  display: block;
+  margin: 18px 0;
+}
+form input,
+textarea {
+  margin-top: 8px;
+}
+dialog {
+  width: min(92vw, 560px);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 16px;
+  max-height: 72dvh;
+}
+dialog::backdrop {
+  background: #071f194f;
+}
+dialog input {
+  flex: 1;
+}
+dialog > button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 0;
+}
+.skeleton {
+  background: var(--mint);
+  padding: 20px;
+  margin: 12px 0;
+  border-radius: 8px;
+  animation: appear 0.5s;
+}
+main,
+.enter,
+.success {
+  animation: appear 0.22s ease-out;
+}
+@keyframes appear {
+  from {
+    opacity: 0.4;
+    translate: 0 4px;
+  }
+}
+@keyframes trace {
+  from {
+    scale: 0 1;
+  }
+}
+@media (min-width: 901px) {
+  .small {
+    grid-template-columns: 78px 1fr;
+  }
+  .small aside .row {
+    flex-direction: column;
+  }
+  .small nav span {
+    display: none;
+  }
+  .small .logo {
+    padding: 0;
+  }
+  .small nav {
+    min-height: calc(100dvh - 180px);
+  }
+}
+@media (max-width: 1200px) {
+  .inspect {
+    grid-template-columns: 1fr;
+  }
+  .context {
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+  .columns {
+    grid-template-columns: 1fr;
+  }
+  .work:not(.wide) {
+    grid-template-columns: 205px minmax(0, 1fr);
+  }
+}
+@media (max-width: 900px) {
+  .shell {
+    display: block;
+  }
+  .mobile {
+    display: flex;
+  }
+  .desktop,
+  .crumb {
+    display: none;
+  }
+  aside {
+    display: none;
+  }
+  .open aside {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 9;
+    height: 100dvh;
+  }
+  .open aside nav {
+    margin-top: 14px;
+  }
+  .work:not(.wide) {
+    grid-template-columns: 1fr;
+  }
+  .history {
+    max-height: 215px;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+  }
+}
+@media (max-width: 650px) {
+  :root {
+    --pad: 15px;
+    --gap: 14px;
+  }
+  main {
+    padding: 16px;
+  }
+  header {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .search span {
+    display: none;
+  }
+  .ready {
+    font-size: 11px;
+  }
+  button,
+  select,
+  .primary,
+  nav a {
+    min-height: 44px;
+  }
+  .row {
+    gap: 9px;
+  }
+  .rail {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .rail button:nth-child(7) {
+    grid-column: 1;
+  }
+  .rail button:nth-child(3n):after {
+    display: none;
+  }
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .setting {
+    align-items: start;
+    flex-direction: column;
+  }
+  .setting select {
+    width: 100%;
+  }
+  .case {
+    flex-wrap: wrap;
+  }
+  .tabs button {
+    padding: 6px;
+  }
+  .flow .tools {
+    gap: 4px;
+  }
+  .flow select {
+    flex: 1;
+  }
+  .context {
+    border-left: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+[data-motion="Reduced"] *,
+[data-motion="Reduced"] *::after {
+  transition: none !important;
+  animation: none !important;
+}
+.routeStep {
+  margin: 4px 0 10px;
+  color: var(--pine);
+}
+.flow .tools label {
+  color: var(--muted);
+}
+@media (min-width: 1201px) {
+  .work:not(.wide) {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .history {
+    width: 235px;
+    min-width: 185px;
+    max-width: 32vw;
+    resize: horizontal;
+  }
+}
+@media (max-width: 900px) {
+  .headerTitle {
+    display: none;
+  }
+  header .logo {
+    font-size: 23px;
+    padding: 0;
+    order: -1;
+  }
+  header {
+    padding-inline: 16px;
+  }
+  header .ready,
+  main a {
+    min-height: 44px;
+  }
+  header button {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 6px;
+  }
+}
+@media (max-width: 430px) {
+  header .ready {
+    font-size: 10px;
+    gap: 4px;
+  }
+  .flow .tools label {
+    width: 100%;
+  }
+  .flow select {
+    padding: 6px;
+  }
+}
+</style><style type="text/css" data-vite-dev-id="/home/admin123/projects/devpilot-ai/frontend/src/refine.css">body {
+  --wire: color-mix(in srgb, var(--muted) 58%, var(--surface));
+  --tint: color-mix(in srgb, var(--mint) 30%, var(--surface));
+}
+main {
+  padding: clamp(18px, 2.35vw, 42px);
+}
+h1 {
+  font-size: clamp(26px, 2.35vw, 36px);
+}
+section,
+.metrics {
+  border-radius: 8px;
+  box-shadow: none;
+}
+select {
+  appearance: none;
+  padding-right: 33px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+    linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position:
+    calc(100% - 16px) 51%,
+    calc(100% - 11px) 51%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+main button:hover:not(:disabled) {
+  border-color: var(--wire);
+}
+button:disabled {
+  opacity: 0.55;
+}
+.network {
+  border-block: 1px solid var(--line);
+  margin: 22px 0;
+  background: var(--surface);
+}
+.expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 12;
+  margin: 0;
+  overflow: auto;
+}
+.nethead,
+.player {
+  padding: 12px 16px;
+}
+.nethead label {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.nethead .tools {
+  margin-left: auto;
+}
+.network .tools button:not(.primary) {
+  padding: 8px;
+  border-color: transparent;
+}
+.mapbody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 248px;
+  border-block: 1px solid var(--line);
+}
+.canvas {
+  height: clamp(420px, 54vh, 720px);
+  background: var(--bg);
+  position: relative;
+}
+.expanded .canvas {
+  height: calc(100dvh - 156px);
+}
+.canvas .react-flow__handle {
+  opacity: 0;
+}
+.canvas .react-flow__attribution {
+  font-size: 10px;
+  background: var(--surface);
+}
+.vertex {
+  width: 163px;
+  height: 65px;
+  border-radius: 9px;
+  box-shadow: 0 3px 6px #071f190b;
+  justify-content: start;
+  text-align: left;
+  gap: 12px;
+  font-weight: 620;
+  font-size: 15px;
+}
+.vertex svg {
+  width: 26px;
+  height: 26px;
+  color: var(--pine);
+}
+.vertex small {
+  font-weight: 400;
+  font-size: 12px;
+}
+.vertex.failure svg {
+  color: var(--red);
+}
+.vertex[aria-pressed="true"] {
+  border-color: var(--pine);
+  box-shadow: 0 0 0 4px var(--mint);
+  background: var(--surface);
+}
+.inspector {
+  padding: 22px;
+  border-left: 1px solid var(--line);
+}
+.inspector h2 {
+  margin: 24px 0 5px;
+  font-size: 22px;
+}
+.inspector button {
+  display: flex;
+  border-width: 0 0 1px;
+  border-radius: 0;
+  width: 100%;
+  justify-content: start;
+  padding: 10px 0;
+}
+.player,
+.ticks {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.ticks {
+  flex: 1;
+  gap: 3px;
+  min-width: 180px;
+}
+.ticks button {
+  flex: 1;
+  border: 0;
+  font-size: 11px;
+  color: var(--muted);
+  padding: 4px 0;
+  display: block;
+}
+.ticks button:before {
+  content: "";
+  display: block;
+  height: 6px;
+  margin-bottom: 4px;
+  background: var(--line);
+  border-radius: 2px;
+}
+.ticks .past:before {
+  background: var(--pine);
+}
+.ticks [aria-current="step"] {
+  background: var(--mint);
+  color: var(--pine);
+}
+.life,
+.metrics {
+  display: flex;
+  gap: 0;
+  margin: 18px 0;
+  flex-wrap: wrap;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+.life > div,
+.metrics > div {
+  flex: 1;
+  padding: 8px 15px;
+  min-width: 108px;
+  border-left: 2px solid var(--line);
+}
+.life b {
+  font-size: 22px;
+}
+.life > div:nth-last-child(2),
+.metrics > div:first-child {
+  border-color: var(--pine);
+}
+.life > div:last-child {
+  border-color: var(--red);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  table-layout: fixed;
+}
+th,
+td {
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+}
+th {
+  color: var(--muted);
+  font-size: 12px;
+}
+.operations > div:nth-child(2) > section,
+.activity,
+.settingArea {
+  background: none;
+  padding-inline: 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+.previewFlow {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 24px 0;
+  gap: 16px;
+}
+.previewFlow div {
+  position: relative;
+  text-align: center;
+  flex: 1;
+  font-size: 13px;
+}
+.previewFlow svg {
+  display: block;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--line);
+  padding: 11px;
+  border-radius: 10px;
+  margin: 0 auto 8px;
+  transition: background 0.2s;
+}
+.previewFlow div:not(:last-child):after {
+  content: "→";
+  position: absolute;
+  right: -14px;
+  top: 9px;
+  color: var(--pine);
+  font-size: 20px;
+}
+.previewFlow .now svg {
+  background: var(--pine);
+  color: var(--surface);
+}
+.operations .flow {
+  background: var(--surface);
+}
+.report,
+.explorer {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  border-top: 1px solid var(--line);
+  padding: 24px 0;
+  gap: 36px;
+}
+.report h2 {
+  margin: 8px 0 12px;
+}
+.report strong,
+.kicker {
+  font: 600 12px/1.4 system-ui;
+  color: var(--pine);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.coverage {
+  grid-template-columns: 1fr 1.7fr;
+  background: var(--surface);
+  padding: var(--pad);
+}
+.plot {
+  margin: 8px 0;
+  overflow: hidden;
+}
+.settingArea {
+  max-width: 980px;
+}
+.themes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin: 18px 0 30px;
+}
+.themes button {
+  display: block;
+  padding: 8px 8px 12px;
+}
+.themes [aria-pressed="true"] {
+  border-color: var(--pine);
+}
+.swatch {
+  display: block;
+  position: relative;
+  height: 126px;
+  background: #f4f7f6;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+.swatch:before,
+.swatch:after {
+  content: "";
+  position: absolute;
+  inset: 0 72% 0 0;
+  background:
+    linear-gradient(#bcdbca, #bcdbca) 50% 28% / 80% 12% no-repeat,
+    white;
+}
+.swatch:after {
+  inset: 22% 9% 0 36%;
+  background:
+    linear-gradient(#12613e, #12613e) left top/65% 9% no-repeat,
+    linear-gradient(
+      transparent 24%,
+      white 24% 63%,
+      transparent 63% 72%,
+      white 72%
+    );
+}
+.Dark .swatch {
+  filter: invert(1) hue-rotate(160deg);
+}
+.System .swatch {
+  background: linear-gradient(115deg, #f4f7f6 50%, #10251c 50%);
+}
+.System .swatch:after {
+  opacity: 0.6;
+}
+.sample {
+  padding: var(--pad);
+  background: var(--surface);
+  font: var(--code)/1.75 monospace;
+  border-left: 3px solid var(--pine);
+}
+.explorer {
+  grid-template-columns: minmax(300px, 0.95fr) 1.4fr;
+}
+.explorer > section {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+.explorer > section + section {
+  border-left: 1px solid var(--line);
+  padding-left: 28px;
+}
+.steps {
+  list-style: none;
+  padding: 0;
+  counter-reset: step;
+}
+.steps li {
+  position: relative;
+  padding: 20px 0 16px 54px;
+  border-bottom: 1px solid var(--line);
+}
+.steps li:before {
+  counter-increment: step;
+  content: "0" counter(step);
+  position: absolute;
+  left: 0;
+  background: var(--mint);
+  color: var(--pine);
+  border-radius: 50%;
+  padding: 7px 10px;
+}
+.archive {
+  padding: var(--pad);
+  background: var(--surface);
+}
+.archive .case {
+  flex-wrap: wrap;
+}
+.archive h2 {
+  margin: 12px 0;
+}
+.history a {
+  transition: background 0.15s;
+}
+.history h3 {
+  margin: 10px 0;
+}
+.inspect [role="status"] {
+  display: inline-block;
+  animation: appear 0.25s;
+}
+@media (min-width: 1201px) {
+  .inspect:not(.wide) {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .context {
+    resize: horizontal;
+    direction: rtl;
+    text-align: left;
+    overflow: auto;
+    min-width: 188px;
+    width: 218px;
+    max-width: 26vw;
+  }
+  .context > * {
+    direction: ltr;
+  }
+}
+@media (max-width: 1100px) {
+  .mapbody {
+    grid-template-columns: 1fr;
+  }
+  .inspector {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding: 16px;
+  }
+  .inspector h2 {
+    margin-top: 4px;
+  }
+  .inspector button {
+    display: inline-flex;
+    width: auto;
+    margin-right: 12px;
+  }
+  .canvas {
+    height: 390px;
+  }
+}
+@media (max-width: 780px) {
+  .report,
+  .explorer {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .explorer > section + section {
+    padding-left: 0;
+    border: 0;
+  }
+  .themes {
+    gap: 6px;
+  }
+  .swatch {
+    height: 82px;
+  }
+  .canvas {
+    height: 310px;
+  }
+  .ticks {
+    flex-basis: 100%;
+  }
+  .player {
+    gap: 6px;
+  }
+  .nethead {
+    padding: 10px;
+  }
+  .network button {
+    min-height: 44px;
+  }
+  .expanded .canvas {
+    height: 50dvh;
+  }
+  .coverage {
+    padding: 12px;
+  }
+  .nethead .tools {
+    margin: 0;
+  }
+  .nethead select {
+    max-width: 170px;
+  }
+  .inspector button {
+    padding-inline: 6px;
+  }
+  .report .case span {
+    font-size: 12px;
+  }
+  .network .tools {
+    gap: 3px;
+  }
+}
+.recorded {
+  border-top: 1px solid var(--line);
+  margin-top: 22px;
+}
+.recorded .viewer {
+  margin-top: 16px;
+}
+.Dark .swatch {
+  filter: none;
+  background: #0b1713;
+}
+.Dark .swatch:before {
+  background:
+    linear-gradient(#286044, #286044) 50% 28%/80% 12% no-repeat,
+    #163126;
+}
+.Dark .swatch:after {
+  background:
+    linear-gradient(#89dab0, #89dab0) left top/65% 9% no-repeat,
+    linear-gradient(
+      transparent 24%,
+      #183529 24% 63%,
+      transparent 63% 72%,
+      #183529 72%
+    );
+}
+@media (max-width: 940px) {
+  .report {
+    grid-template-columns: 1fr;
+  }
+  .network .canvas {
+    height: 430px;
+  }
+}
+@media (max-width: 680px) {
+  .viewer select {
+    flex-basis: 100%;
+  }
+  .network .canvas {
+    height: 98vw;
+  }
+  .canvas .react-flow__attribution {
+    font-size: 8px;
+  }
+  .vertex {
+    font-size: 14px;
+  }
+}
+.canvas .vertex {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.vertex span {
+  white-space: nowrap;
+}
+.vertex {
+  gap: 8px;
+  padding-inline: 9px;
+}
+.vertex small {
+  font-size: 11px;
+}
+.canvas .react-flow__node {
+  pointer-events: auto !important;
+}
+.inspector .enter button {
+  text-align: left;
+}
+@media (max-width: 720px) {
+  .network .tools button {
+    min-width: 44px;
+  }
+  .inspector .enter button {
+    padding: 8px;
+  }
+}
+</style><style type="text/css" data-vite-dev-id="/home/admin123/projects/devpilot-ai/frontend/node_modules/@fontsource/pacifico/latin-400.css">/* pacifico-latin-400-normal */
+@font-face {
+  font-family: 'Pacifico';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(/node_modules/@fontsource/pacifico/files/pacifico-latin-400-normal.woff2) format('woff2'), url(/node_modules/@fontsource/pacifico/files/pacifico-latin-400-normal.woff) format('woff');
+}</style></head>
+  <body>
+    <div id="root"><div class="shell "><a class="skip" href="#main">Skip to content</a><aside><div class="row"><a class="logo" href="/" data-discover="true">Gitpilot</a><button class="desktop" aria-label="Toggle sidebar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-panel-left lucide-sidebar" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 3v18"></path></svg></button><button class="mobile" aria-label="Close navigation"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div><nav><a title="Overview" aria-current="page" class="active" href="/" data-discover="true"><i style="opacity: 1;"></i><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-house lucide-home" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg><span>Overview</span></a><a title="Repair Workspace" class="" href="/repairs" data-discover="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wrench" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"></path></svg><span>Repair Workspace</span></a><a title="Repository Analysis" class="" href="/repository" data-discover="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-folder-git-2" aria-hidden="true"><path d="M18 19a5 5 0 0 1-5-5v8"></path><path d="M9 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v5"></path><circle cx="13" cy="12" r="2"></circle><circle cx="20" cy="19" r="2"></circle></svg><span>Repository Analysis</span></a><a title="Agent Architecture" class="" href="/agents" data-discover="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-workflow" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"></rect><path d="M7 11v4a2 2 0 0 0 2 2h4"></path><rect width="8" height="8" x="13" y="13" rx="2"></rect></svg><span>Agent Architecture</span></a><a title="Infrastructure" class="" href="/infrastructure" data-discover="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-server" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"></rect><rect width="20" height="8" x="2" y="14" rx="2" ry="2"></rect><line x1="6" x2="6.01" y1="6" y2="6"></line><line x1="6" x2="6.01" y1="18" y2="18"></line></svg><span>Infrastructure</span></a><a title="Benchmarks" class="" href="/benchmarks" data-discover="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chart-no-axes-combined" aria-hidden="true"><path d="M12 16v5"></path><path d="M16 14.639V21"></path><path d="M20 10.656V21"></path><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"></path><path d="M4 18.463V21"></path><path d="M8 14.656V21"></path></svg><span>Benchmarks</span></a><a title="Settings" class="" href="/settings" data-discover="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-settings" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path><circle cx="12" cy="12" r="3"></circle></svg><span>Settings</span></a></nav></aside><div class="body"><header><a class="mobile logo" href="/" data-discover="true">Gitpilot</a><button class="mobile" aria-expanded="false" aria-label="Menu"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></button><span class="crumb">Workspace　/</span><span class="headerTitle">Overview</span><button class="search" aria-label="Command palette"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg><span>Search <kbd>Ctrl+K</kbd></span></button><a class="ready" href="/infrastructure" data-discover="true"><i class="bad"></i>Disconnected</a></header><main class="wrap" id="main"><div class="row"><h1>Engineering <b>overview</b></h1><a class="primary" href="/repairs" data-discover="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>New repair</a></div><div role="alert">Live repair data unavailable. <button>Reconnect</button></div><div class="columns operations"><div><section class="flow"><div class="row"><h2>Repair workflow</h2><small>Architecture demo</small></div><div class="tools"><label for="route">Scenario</label><select id="route" aria-label="Workflow path"><option>Passing tests</option><option>Invalid patch</option><option>Failed tests</option><option>Sandbox timeout</option></select><button><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg>Replay</button></div><div class="previewFlow"><div class="now"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search-code" aria-hidden="true"><path d="m13 13.5 2-2.5-2-2.5"></path><path d="m21 21-4.3-4.3"></path><path d="M9 8.5 7 11l2 2.5"></path><circle cx="11" cy="11" r="8"></circle></svg>Analysis</div><div class=""><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-list-checks" aria-hidden="true"><path d="M13 5h8"></path><path d="M13 12h8"></path><path d="M13 19h8"></path><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path></svg>Planning</div><div class=""><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-code-xml lucide-code-2" aria-hidden="true"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg>Coding</div></div><div class="row"><label for="position"><strong>Analysis · Step 1/8</strong></label><small>Coding attempts 0/3</small></div><input id="position" aria-label="Workflow step" min="0" max="7" type="range" value="0"><div class="enter"><small class="routeStep">Analysis → Planning</small><b>Issue and source → diagnosis</b><p>Identify the faulty behavior and the relevant source.</p></div><a href="/agents" data-discover="true">Explore routing <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></section></div><div><section><div class="row"><h2>Infrastructure</h2><a href="/infrastructure" data-discover="true">Details <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div><div class="service">FastAPI<span><i class="bad"></i>unreachable</span></div><div class="service">PostgreSQL<span><i class=""></i>unknown</span></div><div class="service">Redis<span><i class=""></i>unknown</span></div><div class="service">Celery<span><i class=""></i>unverified</span></div></section><section><div class="row"><h2>Controlled baseline</h2><a href="/benchmarks" data-discover="true">Results <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div><p>5 of 5 repairs passed on the first attempt.</p><div class="plot"><div class="recharts-responsive-container" style="width: 100%; height: 254px; min-width: 0px;"><div style="width: 0px; overflow-x: visible;"><div width="418" height="254" class="recharts-wrapper" style="position: relative; cursor: default; width: 418px; height: 254px;"><div xmlns="http://www.w3.org/1999/xhtml" tabindex="-1" class="recharts-tooltip-wrapper" style="visibility: hidden; pointer-events: none; position: absolute; top: 0px; left: 0px;"><div class="recharts-default-tooltip" role="status" aria-live="assertive" style="margin: 0px; padding: 10px; background: var(--surface); border-width: 1px; border-style: solid; border-color: var(--line); border-image: none; white-space: nowrap;"><p class="recharts-tooltip-label" style="margin: 0px;"></p></div></div><svg role="application" tabindex="0" class="recharts-surface" width="418" height="254" viewBox="0 0 418 254" style="width: 100%; height: 100%; display: block;"><title></title><desc></desc><g tabindex="-1" class="recharts-zIndex-layer_-100" style="outline: none;"><g class="recharts-cartesian-grid"><g class="recharts-cartesian-grid-vertical"><line stroke="var(--line)" stroke-dasharray="3 4" fill="none" x="118" y="10" width="274" height="214" x1="118" y1="10" x2="118" y2="224"></line><line stroke="var(--line)" stroke-dasharray="3 4" fill="none" x="118" y="10" width="274" height="214" x1="186.5" y1="10" x2="186.5" y2="224"></line><line stroke="var(--line)" stroke-dasharray="3 4" fill="none" x="118" y="10" width="274" height="214" x1="255" y1="10" x2="255" y2="224"></line><line stroke="var(--line)" stroke-dasharray="3 4" fill="none" x="118" y="10" width="274" height="214" x1="323.5" y1="10" x2="323.5" y2="224"></line><line stroke="var(--line)" stroke-dasharray="3 4" fill="none" x="118" y="10" width="274" height="214" x1="392" y1="10" x2="392" y2="224"></line></g></g></g><g tabindex="-1" class="recharts-zIndex-layer_-50" style="outline: none;"></g><defs><clipPath id="recharts1-clip"><rect x="118" y="10" height="214" width="274"></rect></clipPath></defs><g tabindex="-1" class="recharts-zIndex-layer_100" style="outline: none;"></g><g tabindex="-1" class="recharts-zIndex-layer_200" style="outline: none;"></g><g tabindex="-1" class="recharts-zIndex-layer_300" style="outline: none;"><g class="recharts-layer recharts-bar" id="recharts-bar-_r_3_"><g class="recharts-layer recharts-bar-rectangles"><g class="recharts-layer"><g class="recharts-layer recharts-bar-rectangle"><g class="recharts-layer recharts-inactive-bar"><path name="Shopping Cart" fill="var(--pine)" cursor="default" x="118" y="23" width="198.1933" height="16" class="recharts-rectangle" d="M118,23L 312.1933,23A 4,4,0,0,1,
+        316.1933,27L 316.1933,35A 4,4,0,0,1,
+        312.1933,39L 118,39Z"></path></g></g><g class="recharts-layer recharts-bar-rectangle"><g class="recharts-layer recharts-inactive-bar"><path name="Binary Search" fill="var(--pine)" cursor="default" x="118" y="65.8" width="210.6832" height="16" class="recharts-rectangle" d="M118,65.8L 324.6832,65.8A 4,4,0,0,1,
+        328.6832,69.8L 328.6832,77.8A 4,4,0,0,1,
+        324.6832,81.8L 118,81.8Z"></path></g></g><g class="recharts-layer recharts-bar-rectangle"><g class="recharts-layer recharts-inactive-bar"><path name="Duplicate Removal" fill="var(--pine)" cursor="default" x="118" y="108.6" width="225.0453" height="16" class="recharts-rectangle" d="M118,108.6L 339.0453,108.6A 4,4,0,0,1,
+        343.0453,112.6L 343.0453,120.6A 4,4,0,0,1,
+        339.0453,124.6L 118,124.6Z"></path></g></g><g class="recharts-layer recharts-bar-rectangle"><g class="recharts-layer recharts-inactive-bar"><path name="Merge Intervals" fill="var(--pine)" cursor="default" x="118" y="151.4" width="238.928" height="16" class="recharts-rectangle" d="M118,151.4L 352.928,151.4A 4,4,0,0,1,
+        356.928,155.4L 356.928,163.4A 4,4,0,0,1,
+        352.928,167.4L 118,167.4Z"></path></g></g><g class="recharts-layer recharts-bar-rectangle"><g class="recharts-layer recharts-inactive-bar"><path name="Average Calculation" fill="var(--pine)" cursor="default" x="118" y="194.2" width="217.693" height="16" class="recharts-rectangle" d="M118,194.2L 331.693,194.2A 4,4,0,0,1,
+        335.693,198.2L 335.693,206.2A 4,4,0,0,1,
+        331.693,210.2L 118,210.2Z"></path></g></g></g></g></g></g><g tabindex="-1" class="recharts-zIndex-layer_400" style="outline: none;"><g class="recharts-layer recharts-reference-line"><line x="9.534" stroke="var(--ink)" stroke-dasharray="4 3" fill="none" fill-opacity="1" stroke-width="1" x1="335.693" y1="224" x2="335.693" y2="10" class="recharts-reference-line-line"></line></g></g><g tabindex="-1" class="recharts-zIndex-layer_500" style="outline: none;"><g class="recharts-layer recharts-cartesian-axis recharts-xAxis xAxis"><g class="recharts-cartesian-axis-ticks recharts-xAxis-ticks"><g class="recharts-cartesian-axis-tick-lines recharts-xAxis-tick-lines"><g class="recharts-layer recharts-cartesian-axis-tick"></g><g class="recharts-layer recharts-cartesian-axis-tick"></g><g class="recharts-layer recharts-cartesian-axis-tick"></g><g class="recharts-layer recharts-cartesian-axis-tick"></g><g class="recharts-layer recharts-cartesian-axis-tick"></g></g></g></g><g class="recharts-layer recharts-cartesian-axis recharts-yAxis yAxis"><g class="recharts-cartesian-axis-ticks recharts-yAxis-ticks"><g class="recharts-cartesian-axis-tick-lines recharts-yAxis-tick-lines"><g class="recharts-layer recharts-cartesian-axis-tick"></g><g class="recharts-layer recharts-cartesian-axis-tick"></g><g class="recharts-layer recharts-cartesian-axis-tick"></g><g class="recharts-layer recharts-cartesian-axis-tick"></g><g class="recharts-layer recharts-cartesian-axis-tick"></g></g></g></g></g><g tabindex="-1" class="recharts-zIndex-layer_600" style="outline: none;"></g><g tabindex="-1" class="recharts-zIndex-layer_1000" style="outline: none;"></g><g tabindex="-1" class="recharts-zIndex-layer_1100" style="outline: none;"></g><g tabindex="-1" class="recharts-zIndex-layer_1200" style="outline: none;"></g><g tabindex="-1" class="recharts-zIndex-layer_1900" style="outline: none;"></g><g tabindex="-1" class="recharts-zIndex-layer_2000" style="outline: none;"><g class="recharts-cartesian-axis-tick-labels recharts-xAxis-tick-labels"><g class="recharts-layer recharts-cartesian-axis-tick-label"><text height="30" orientation="bottom" width="274" stroke="none" fill="var(--muted)" font-size="11" x="118" y="232" class="recharts-text recharts-cartesian-axis-tick-value" text-anchor="middle" style="fill: var(--muted);"><tspan x="118" dy="0.71em">0s</tspan></text></g><g class="recharts-layer recharts-cartesian-axis-tick-label"><text height="30" orientation="bottom" width="274" stroke="none" fill="var(--muted)" font-size="11" x="186.5" y="232" class="recharts-text recharts-cartesian-axis-tick-value" text-anchor="middle" style="fill: var(--muted);"><tspan x="186.5" dy="0.71em">3s</tspan></text></g><g class="recharts-layer recharts-cartesian-axis-tick-label"><text height="30" orientation="bottom" width="274" stroke="none" fill="var(--muted)" font-size="11" x="255" y="232" class="recharts-text recharts-cartesian-axis-tick-value" text-anchor="middle" style="fill: var(--muted);"><tspan x="255" dy="0.71em">6s</tspan></text></g><g class="recharts-layer recharts-cartesian-axis-tick-label"><text height="30" orientation="bottom" width="274" stroke="none" fill="var(--muted)" font-size="11" x="323.5" y="232" class="recharts-text recharts-cartesian-axis-tick-value" text-anchor="middle" style="fill: var(--muted);"><tspan x="323.5" dy="0.71em">9s</tspan></text></g><g class="recharts-layer recharts-cartesian-axis-tick-label"><text height="30" orientation="bottom" width="274" stroke="none" fill="var(--muted)" font-size="11" x="392" y="232" class="recharts-text recharts-cartesian-axis-tick-value" text-anchor="middle" style="fill: var(--muted);"><tspan x="392" dy="0.71em">12s</tspan></text></g></g><g class="recharts-cartesian-axis-tick-labels recharts-yAxis-tick-labels"><g class="recharts-layer recharts-cartesian-axis-tick-label"><text width="118" orientation="left" height="214" stroke="none" fill="var(--ink)" font-size="11" x="110" y="31.4" class="recharts-text recharts-cartesian-axis-tick-value" text-anchor="end" style="fill: var(--ink);"><tspan x="110" dy="0.355em">Shopping Cart</tspan></text></g><g class="recharts-layer recharts-cartesian-axis-tick-label"><text width="118" orientation="left" height="214" stroke="none" fill="var(--ink)" font-size="11" x="110" y="74.19999999999999" class="recharts-text recharts-cartesian-axis-tick-value" text-anchor="end" style="fill: var(--ink);"><tspan x="110" dy="0.355em">Binary Search</tspan></text></g><g class="recharts-layer recharts-cartesian-axis-tick-label"><text width="118" orientation="left" height="214" stroke="none" fill="var(--ink)" font-size="11" x="110" y="117" class="recharts-text recharts-cartesian-axis-tick-value" text-anchor="end" style="fill: var(--ink);"><tspan x="110" dy="-0.14500000000000002em">Duplicate</tspan><tspan x="110" dy="1em">Removal</tspan></text></g><g class="recharts-layer recharts-cartesian-axis-tick-label"><text width="118" orientation="left" height="214" stroke="none" fill="var(--ink)" font-size="11" x="110" y="159.79999999999998" class="recharts-text recharts-cartesian-axis-tick-value" text-anchor="end" style="fill: var(--ink);"><tspan x="110" dy="0.355em">Merge Intervals</tspan></text></g><g class="recharts-layer recharts-cartesian-axis-tick-label"><text width="118" orientation="left" height="214" stroke="none" fill="var(--ink)" font-size="11" x="110" y="202.6" class="recharts-text recharts-cartesian-axis-tick-value" text-anchor="end" style="fill: var(--ink);"><tspan x="110" dy="-0.14500000000000002em">Average</tspan><tspan x="110" dy="1em">Calculation</tspan></text></g></g></g></svg></div></div></div></div></section></div></div></main></div></div></div>
+    <script type="module" src="/src/main.tsx?t=1797212660738"></script>
+  
+
+<span id="recharts_measurement_span" aria-hidden="true" style="position: absolute; top: -20000px; left: 0px; padding: 0px; margin: 0px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; white-space: pre; fill: var(--ink); font-size: 11px; letter-spacing: normal;">Shopping Cart</span></body></html>
