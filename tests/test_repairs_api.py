@@ -122,3 +122,17 @@ def test_task_events():
 
     assert response.status_code == 200
     assert response.json() == []
+
+
+import pytest
+
+
+@pytest.fixture(autouse=True)
+def configure_authenticated_client(
+    authenticated_client, monkeypatch
+):
+    monkeypatch.setitem(
+        globals(),
+        "client",
+        authenticated_client
+    )

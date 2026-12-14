@@ -71,3 +71,17 @@ def test_workflow_failure():
         )
 
     assert response.status_code == 500
+
+
+import pytest
+
+
+@pytest.fixture(autouse=True)
+def configure_authenticated_client(
+    authenticated_client, monkeypatch
+):
+    monkeypatch.setitem(
+        globals(),
+        "client",
+        authenticated_client
+    )
