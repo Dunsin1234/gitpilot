@@ -1,0 +1,158 @@
+{
+  "sequential": {
+    "mode": "SEQUENTIAL",
+    "total_time": 43.51189898800021,
+    "successful": 3,
+    "total_tasks": 5,
+    "throughput": 0.06894665757583564,
+    "median_submission_ms": 32.724246999350726,
+    "workers": [
+      2426
+    ],
+    "overlapping_task_pairs": 0,
+    "results": [
+      {
+        "case_id": "buggy_cart",
+        "task_id": "0f634f73-1716-4f27-b8ac-4c4d0160d4de",
+        "submission_latency": 0.4665809369998897,
+        "status": "awaiting_human_review",
+        "worker_pid": 2426,
+        "execution_time": 8.454,
+        "tests_passed": true,
+        "tests_executed": 6,
+        "created_at": "2026-12-12T01:44:30.771155Z",
+        "started_at": "2026-12-12T01:44:30.932571Z",
+        "finished_at": "2026-12-12T01:44:39.396476Z"
+      },
+      {
+        "case_id": "binary_search",
+        "task_id": "8a026583-0f8f-4908-8156-d5d8b28e48cc",
+        "submission_latency": 0.03928355000061856,
+        "status": "awaiting_human_review",
+        "worker_pid": 2426,
+        "execution_time": 9.609,
+        "tests_passed": true,
+        "tests_executed": 6,
+        "created_at": "2026-12-12T01:44:39.642311Z",
+        "started_at": "2026-12-12T01:44:39.680901Z",
+        "finished_at": "2026-12-12T01:44:49.300555Z"
+      },
+      {
+        "case_id": "deduplicate",
+        "task_id": "3419af7d-d42c-4356-b6d3-2072c71e7a05",
+        "submission_latency": 0.0302211090001947,
+        "status": "awaiting_human_review",
+        "worker_pid": 2426,
+        "execution_time": 9.951,
+        "tests_passed": true,
+        "tests_executed": 6,
+        "created_at": "2026-12-12T01:44:49.393260Z",
+        "started_at": "2026-12-12T01:44:49.421529Z",
+        "finished_at": "2026-12-12T01:44:59.383792Z"
+      },
+      {
+        "case_id": "intervals",
+        "task_id": "a37f190c-0410-4c65-b3d1-29a0dec0be10",
+        "submission_latency": 0.032724246999350726,
+        "status": "failed",
+        "worker_pid": null,
+        "execution_time": null,
+        "tests_passed": false,
+        "tests_executed": 0,
+        "created_at": "2026-12-12T01:44:59.634788Z",
+        "started_at": "2026-12-12T01:44:59.667839Z",
+        "finished_at": "2026-12-12T01:45:07.822218Z"
+      },
+      {
+        "case_id": "statistics_utils",
+        "task_id": "6f0f52b6-733d-40e6-af45-0a21334539d0",
+        "submission_latency": 0.02915024599951721,
+        "status": "failed",
+        "worker_pid": null,
+        "execution_time": null,
+        "tests_passed": false,
+        "tests_executed": 0,
+        "created_at": "2026-12-12T01:45:08.328876Z",
+        "started_at": "2026-12-12T01:45:08.559326Z",
+        "finished_at": "2026-12-12T01:45:13.965573Z"
+      }
+    ]
+  },
+  "concurrent": {
+    "mode": "CONCURRENT",
+    "total_time": 5.7908169060001455,
+    "successful": 0,
+    "total_tasks": 5,
+    "throughput": 0.0,
+    "median_submission_ms": 20.505347000835172,
+    "workers": [],
+    "overlapping_task_pairs": 0,
+    "results": [
+      {
+        "case_id": "buggy_cart",
+        "task_id": "a8d2193a-2ca3-411b-9286-938f0f38d310",
+        "submission_latency": 0.020505347000835172,
+        "status": "failed",
+        "worker_pid": null,
+        "execution_time": null,
+        "tests_passed": false,
+        "tests_executed": 0,
+        "created_at": "2026-12-12T01:45:13.983720Z",
+        "started_at": "2026-12-12T01:45:14.003925Z",
+        "finished_at": "2026-12-12T01:45:14.255614Z"
+      },
+      {
+        "case_id": "deduplicate",
+        "task_id": "41e3afd3-2b28-41ec-aa85-5495bef92475",
+        "submission_latency": 0.021901007999986177,
+        "status": "failed",
+        "worker_pid": null,
+        "execution_time": null,
+        "tests_passed": false,
+        "tests_executed": 0,
+        "created_at": "2026-12-12T01:45:14.028673Z",
+        "started_at": "2026-12-12T01:45:14.280997Z",
+        "finished_at": "2026-12-12T01:45:14.511038Z"
+      },
+      {
+        "case_id": "intervals",
+        "task_id": "bd53b909-90b4-4ede-a503-1ef6673d8ffc",
+        "submission_latency": 0.018578466999315424,
+        "status": "failed",
+        "worker_pid": null,
+        "execution_time": null,
+        "tests_passed": false,
+        "tests_executed": 0,
+        "created_at": "2026-12-12T01:45:14.047991Z",
+        "started_at": "2026-12-12T01:45:14.536211Z",
+        "finished_at": "2026-12-12T01:45:14.786754Z"
+      },
+      {
+        "case_id": "binary_search",
+        "task_id": "6d97cea4-dc8b-4261-9757-b545c5ec4018",
+        "submission_latency": 0.022248500999921816,
+        "status": "failed",
+        "worker_pid": null,
+        "execution_time": null,
+        "tests_passed": false,
+        "tests_executed": 0,
+        "created_at": "2026-12-12T01:45:14.004652Z",
+        "started_at": "2026-12-12T01:45:14.164043Z",
+        "finished_at": "2026-12-12T01:45:15.770774Z"
+      },
+      {
+        "case_id": "statistics_utils",
+        "task_id": "7e3f9501-0214-4ab9-b98a-11dddf9311d6",
+        "submission_latency": 0.018939368999781436,
+        "status": "failed",
+        "worker_pid": null,
+        "execution_time": null,
+        "tests_passed": false,
+        "tests_executed": 0,
+        "created_at": "2026-12-12T01:45:14.067219Z",
+        "started_at": "2026-12-12T01:45:14.811332Z",
+        "finished_at": "2026-12-12T01:45:19.322198Z"
+      }
+    ]
+  }
+}
