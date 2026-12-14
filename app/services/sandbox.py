@@ -5,7 +5,7 @@ import selectors
 import subprocess
 
 
-IMAGE = "python:3.12-slim"
+IMAGE = "python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016"
 TIMEOUT = 30
 MAX_OUTPUT = 16384
 MAX_SOURCE_BYTES = 32000
@@ -48,6 +48,11 @@ exec(
     command = [
         "docker", "create",
         "--name", name,
+        "--label", "gitpilot.managed=true",
+        "--label", "gitpilot.component=sandbox",
+        "--init",
+        "--ulimit", "nofile=256:256",
+        "--ulimit", "core=0:0",
         "--pull", "never",
         "--network", "none",
         "--memory", "256m",
