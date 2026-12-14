@@ -3,7 +3,8 @@ import logging
 import subprocess
 import httpx
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Depends
+from app.security.abuse import require_analysis_budget
 
 from app.models.task import (
     TaskRequest,
@@ -86,7 +87,11 @@ def execute_workflow(
         )
 
 
-@router.post("/analyze", response_model=TaskResponse)
+@router.post(
+    "/analyze",
+    response_model=TaskResponse,
+    dependencies=[Depends(require_analysis_budget)]
+)
 def analyze_task(request: TaskRequest):
 
     if request.repository_url is not None:
@@ -106,7 +111,11 @@ def analyze_task(request: TaskRequest):
     )
 
 
-@router.post("/github-issue", response_model=TaskResponse)
+@router.post(
+    "/github-issue",
+    response_model=TaskResponse,
+    dependencies=[Depends(require_analysis_budget)]
+)
 def analyze_github_issue(request: GitHubIssueRequest):
 
     try:

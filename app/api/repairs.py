@@ -1,3 +1,6 @@
+from fastapi import Depends
+from app.security.abuse import require_repair_budget
+
 from uuid import UUID
 from pathlib import Path
 
@@ -58,7 +61,8 @@ def available_cases():
 @router.post(
     "",
     response_model=RepairAccepted,
-    status_code=202
+    status_code=202,
+    dependencies=[Depends(require_repair_budget)]
 )
 def create_repair(
     request: RepairRequest,
