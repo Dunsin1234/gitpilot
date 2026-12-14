@@ -1,8 +1,10 @@
 import uuid
+import os
 
 from datetime import datetime, timezone
 
-from sqlalchemy import select
+from sqlalchemy import select, func, text
+from sqlalchemy.exc import SQLAlchemyError
 
 from app.db.models import RepairTask, TaskEvent
 from app.db.session import SessionLocal
@@ -20,11 +22,81 @@ ALLOWED_TRANSITIONS = {
 }
 
 
+
+OUTSTANDING_STATUSES = (
+    "pending",
+    "queued",
+    "running"
+)
+
+QUEUE_LOCK_ID = 84721903
+
+
+class QueueCapacityExceeded(RuntimeError):
+    pass
+
+
+class QueueAdmissionUnavailable(RuntimeError):
+    pass
+
+
+def enforce_queue_capacity(db):
+
+    try:
+        limit = int(
+            os.getenv("GITPILOT_QUEUE_CAPACITY", "10")
+        )
+
+        if limit <= 0:
+            raise ValueError
+
+    except ValueError:
+        raise QueueAdmissionUnavailable(
+            "Invalid queue capacity configuration"
+        ) from None
+
+    try:
+        db.execute(text(
+            "SET TRANSACTION ISOLATION LEVEL READ COMMITTED"
+        ))
+
+        db.execute(text(
+            "SET LOCAL lock_timeout = '5s'"
+        ))
+
+        db.execute(
+            text("SELECT pg_advisory_xact_lock(:key)"),
+            {"key": QUEUE_LOCK_ID}
+        )
+
+        outstanding = db.scalar(
+            select(func.count())
+            .select_from(RepairTask)
+            .where(
+                RepairTask.status.in_(
+                    OUTSTANDING_STATUSES
+                )
+            )
+        )
+
+    except SQLAlchemyError:
+        raise QueueAdmissionUnavailable(
+            "Queue admission service unavailable"
+        ) from None
+
+    if outstanding >= limit:
+        raise QueueCapacityExceeded(
+            "Repair queue is at capacity"
+        )
+
+
 def create_task(issue: str, payload: dict):
 
     with SessionLocal() as db:
 
         with db.begin():
+
+            enforce_queue_capacity(db)
 
             task = RepairTask(
                 issue=issue,

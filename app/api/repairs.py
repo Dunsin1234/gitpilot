@@ -1,3 +1,8 @@
+from app.services.task_store import (
+    QueueCapacityExceeded,
+    QueueAdmissionUnavailable
+)
+
 from fastapi import Depends
 from app.security.abuse import require_repair_budget
 
@@ -74,6 +79,19 @@ def create_repair(
         task_id = submit_repair(
             request.case_id
         )
+
+    except QueueCapacityExceeded:
+        raise HTTPException(
+            status_code=503,
+            detail="Repair queue is at capacity. Try again later.",
+            headers={"Retry-After": "10"}
+        ) from None
+
+    except QueueAdmissionUnavailable:
+        raise HTTPException(
+            status_code=503,
+            detail="Queue admission service unavailable"
+        ) from None
 
     except UnknownRepairCase as error:
 
