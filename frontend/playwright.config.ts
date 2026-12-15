@@ -13,7 +13,11 @@ export default defineConfig({
   webServer: demoURL
     ? undefined
     : {
-        command: "npm run dev -- --port 5199 --strictPort",
+        command: "npm run dev -- --host 127.0.0.1 --port 5199 --strictPort",
         url: "http://127.0.0.1:5199",
+        reuseExistingServer: false,
+        timeout: 60000,
+        stdout: "pipe",
+        stderr: "pipe",
       },
 });
