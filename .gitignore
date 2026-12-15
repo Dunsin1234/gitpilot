@@ -27,4 +27,29 @@ workspace/
 *.log
 
 # Local embedding cache
-.cache/.env.infra
+.cache/
+
+# Credentials and local deployment state
+.dev.vars
+.dev.vars.*
+.wrangler/
+.aws/
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.sqlite*
+*.db
+deploy/cloudflare/dist-public/
+deploy/cloudflare/node_modules/
+
+# Local tooling, browser output and generated reviews
+.agents/
+.claude/
+.grok/
+.codex/
+.taste-skill/
+playwright-report/
+test-results/
+blob-report/

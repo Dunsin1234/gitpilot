@@ -1,0 +1,109 @@
+name: Deploy Gitpilot public demo
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gitpilot-cloudflare-production
+  cancel-in-progress: false
+
+jobs:
+  branch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Reject tags and non-default branches
+        if: github.ref != format('refs/heads/{0}', github.event.repository.default_branch)
+        run: |
+          echo "::error::Dispatch production releases from the default branch only."
+          exit 1
+
+  checks:
+    needs: branch
+    uses: ./.github/workflows/ci.yml
+    with:
+      package_public: true
+
+  deploy:
+    needs: checks
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: production
+      url: https://gitpilot.dunsinn.workers.dev
+    defaults:
+      run:
+        working-directory: deploy/cloudflare
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            deploy/cloudflare
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Require the tested artifact and release fingerprint
+        env:
+          ARTIFACT_ID: ${{ needs.checks.outputs.artifact_id }}
+          INDEX_SHA: ${{ needs.checks.outputs.index_sha }}
+        run: |
+          [[ "$ARTIFACT_ID" =~ ^[0-9]+$ ]]
+          [[ "$INDEX_SHA" =~ ^[a-f0-9]{64}$ ]]
+          test ! -e dist-public
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          artifact-ids: ${{ needs.checks.outputs.artifact_id }}
+          merge-multiple: true
+          path: deploy/cloudflare/dist-public
+      - name: Validate static files and preview the Worker bundle offline
+        env:
+          INDEX_SHA: ${{ needs.checks.outputs.index_sha }}
+        run: |
+          echo "$INDEX_SHA  dist-public/index.html" | sha256sum -c -
+          test -d dist-public/assets
+          cp _headers dist-public/_headers
+          test "$(node -p "require('./node_modules/wrangler/package.json').version")" = '4.173.1'
+          ./node_modules/.bin/wrangler deploy --dry-run --config wrangler.jsonc --name gitpilot
+      - name: Publish the existing gitpilot Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          : "${CLOUDFLARE_API_TOKEN:?Missing Cloudflare API token}"
+          : "${CLOUDFLARE_ACCOUNT_ID:?Missing Cloudflare account ID}"
+          ./node_modules/.bin/wrangler deploy --config wrangler.jsonc --name gitpilot
+
+  verify:
+    needs: [checks, deploy]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      GITPILOT_DEMO_URL: https://gitpilot.dunsinn.workers.dev
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Verify the release fingerprint, health and API isolation
+        env:
+          INDEX_SHA: ${{ needs.checks.outputs.index_sha }}
+        run: bash deploy/cloudflare/check-http.sh "$GITPILOT_DEMO_URL" "$INDEX_SHA"
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Run the public Playwright suite against Cloudflare
+        working-directory: frontend
+        run: |
+          npm ci
+          npx --no-install playwright install --with-deps chromium
+          npm test

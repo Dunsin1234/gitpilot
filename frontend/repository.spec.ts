@@ -1,9 +1,11 @@
+import {login} from "./owner-helper";
 import { test, expect } from "@playwright/test";
 const issue = "Investigate the registered error handlers";
 const repo = "https://github.com/pallets/flask";
 test.beforeEach(async ({ page }) => {
   await page.route("**/backend/**", (r) => r.abort());
   await page.goto("/repository");
+  await login(page);
   await page.locator("textarea").fill(issue);
 });
 test("manual analysis waits once and renders safe results", async ({

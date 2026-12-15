@@ -70,20 +70,23 @@ export default function Patch({ patch }: { patch: string }) {
   return (
     <div className={full ? "viewer full" : "viewer"}>
       <div className="tools">
-        <select
-          aria-label="Patch file"
-          value={file}
-          onChange={(e) => choose(+e.target.value)}
-        >
-          {files.map((f, j) => (
-            <option key={j} value={j}>
-              {f.newPath ||
-                f.oldPath ||
-                patch.match(/^\+\+\+ (?:b\/)?([^\n]+)/m)?.[1] ||
-                "Proposed patch"}
-            </option>
-          ))}
-        </select>
+        <label className="patchFile">
+          File
+          <select
+            aria-label="Patch file"
+            value={file}
+            onChange={(e) => choose(+e.target.value)}
+          >
+            {files.map((f, j) => (
+              <option key={j} value={j}>
+                {f.newPath ||
+                  f.oldPath ||
+                  patch.match(/^\+\+\+ (?:b\/)?([^\n]+)/m)?.[1] ||
+                  "Proposed patch"}
+              </option>
+            ))}
+          </select>
+        </label>
         <button onClick={() => set(!split)}>
           {split ? "Unified" : "Split"}
         </button>

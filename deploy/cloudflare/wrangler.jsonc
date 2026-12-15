@@ -1,0 +1,18 @@
+{
+  "name": "gitpilot",
+  "compatibility_date": "2026-12-15",
+  "workers_dev": true,
+  "main": "worker.js",
+  "assets": {
+    "directory": "./dist-public",
+    "binding": "ASSETS",
+    "not_found_handling": "none",
+    "run_worker_first": [
+      "/api",
+      "/api/*",
+      "/backend",
+      "/backend/*",
+      "/healthz"
+    ]
+  }
+}

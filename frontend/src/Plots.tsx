@@ -56,7 +56,7 @@ export default function Plot({
             itemStyle={{ color: "var(--pine)" }}
           />
           <Bar
-            name={unit === "s" ? "Duration" : "Relative latency"}
+            name={unit === "s" ? "Duration" : "Median latency"}
             dataKey="value"
             unit={unit}
             barSize={16}

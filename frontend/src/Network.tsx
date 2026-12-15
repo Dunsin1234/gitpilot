@@ -1,3 +1,4 @@
+import { useSession } from "./session";
 import { Timer } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
@@ -306,12 +307,19 @@ function Canvas({ infra }: { infra: boolean }) {
     box = useRef<HTMLDivElement>(null);
   const health = useApi<{ status: string }>(infra ? "/health" : ""),
     ready = useApi<Ready>(infra ? "/ready" : "");
-  const state: Record<number, string> = {
-    1: health.isError ? "Unreachable" : health.data?.status || "Checking",
-    2: ready.isError ? "Unknown" : ready.data?.services?.redis || "Unknown",
-    4: ready.isError ? "Unknown" : ready.data?.services?.postgres || "Unknown",
-    3: "Unverified",
-  };
+  const state: Record<number, string> =
+    useSession().mode !== "owner"
+      ? { 3: "Unverified" }
+      : {
+          1: health.isError ? "Unreachable" : health.data?.status || "Checking",
+          2: ready.isError
+            ? "Unknown"
+            : ready.data?.services?.redis || "Unknown",
+          4: ready.isError
+            ? "Unknown"
+            : ready.data?.services?.postgres || "Unknown",
+          3: "Unverified",
+        };
   function seek(n: number) {
     set(n);
     pick(path[n]);

@@ -1,3 +1,4 @@
+import { login } from "./owner-helper";
 import { test, expect } from "@playwright/test";
 import { readFileSync } from "node:fs";
 const baseline = JSON.parse(
@@ -87,6 +88,7 @@ test("controlled submission, polling, patch and replay", async ({ page }) => {
     await r.fulfill({ json });
   });
   await page.goto("/repairs");
+  await login(page);
   await page.getByText("Submit repair").click();
   await expect(
     page.getByText("Monitoring task status.", { exact: false }),
@@ -111,6 +113,7 @@ test("controlled submission, polling, patch and replay", async ({ page }) => {
   expect(count).toBe(terminalCount);
 });
 test("saved patches and repository contract", async ({ page }) => {
+  await page.route("**/backend/**", (r) => r.abort());
   await page.goto("/benchmarks");
   for (const r of baseline) {
     await page.getByRole("button", { name: new RegExp(r.name) }).click();
@@ -132,6 +135,7 @@ test("saved patches and repository contract", async ({ page }) => {
     });
   });
   await page.goto("/repository");
+  await login(page);
   await page.locator("textarea").fill("Investigate a crash");
   await page.getByText("Analyze issue").click();
   await expect(page.getByText("main.py")).toBeVisible();

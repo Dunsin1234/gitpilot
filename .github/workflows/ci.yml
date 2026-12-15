@@ -1,0 +1,112 @@
+name: Gitpilot CI
+
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      package_public:
+        type: boolean
+        default: false
+    outputs:
+      artifact_id:
+        value: ${{ jobs.frontend.outputs.artifact_id }}
+      index_sha:
+        value: ${{ jobs.frontend.outputs.index_sha }}
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Pull the sandbox image pinned by the application
+        run: |
+          image=$(python -c 'from app.services.sandbox import IMAGE; print(IMAGE)')
+          [[ "$image" =~ ^python@sha256:[a-f0-9]{64}$ ]]
+          docker pull "$image"
+      - name: Run backend regressions including isolated Docker sandboxes
+        env:
+          PYTHON_DOTENV_DISABLED: '1'
+          GEMINI_API_KEY: ci-fake-key
+          GITPILOT_OWNER_TOKEN: ci-only-placeholder-never-valid-in-production
+          HF_HUB_OFFLINE: '1'
+          RUN_SANDBOX_TESTS: '1'
+        run: python -m pytest -q
+
+  frontend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+      index_sha: ${{ steps.package.outputs.index_sha }}
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npx --no-install tsc -b
+      - run: npm run lint
+      - run: npm run build
+      - run: npx --no-install playwright install --with-deps chromium
+      - name: Standard browser suite with mocked authentication
+        run: npm test
+      - name: Build and start the public-only Nginx image
+        run: |
+          docker build -t gitpilot-demo:ci .
+          docker run -d --name gitpilot-check --read-only --cap-drop ALL \
+            --tmpfs /tmp:rw,noexec,nosuid,size=16m --security-opt=no-new-privileges \
+            -p 127.0.0.1:18080:8080 gitpilot-demo:ci
+      - name: Verify Nginx and exercise the public demo
+        env:
+          GITPILOT_DEMO_URL: http://127.0.0.1:18080
+        run: |
+          bash ../deploy/cloudflare/check-http.sh "$GITPILOT_DEMO_URL"
+          npm test
+      - name: Extract only the static assets from the tested container
+        id: package
+        if: inputs.package_public && github.event_name == 'workflow_dispatch'
+        run: |
+          mkdir "$RUNNER_TEMP/public"
+          docker cp gitpilot-check:/srv/gitpilot/. "$RUNNER_TEMP/public/"
+          cd "$RUNNER_TEMP/public"
+          test -s index.html
+          test -d assets
+          # Never forward extra application files, links or a private build.
+          if find . -mindepth 1 ! -path './index.html' ! -path './assets' ! -path './assets/*' | grep .; then
+            exit 1
+          fi
+          if find . -type l | grep .; then
+            exit 1
+          fi
+          echo "index_sha=$(sha256sum index.html | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        id: upload
+        if: inputs.package_public && github.event_name == 'workflow_dispatch'
+        with:
+          name: public-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/public/
+          if-no-files-found: error
+          retention-days: 1
+      - name: Remove test container
+        if: always()
+        run: docker rm -f gitpilot-check || true

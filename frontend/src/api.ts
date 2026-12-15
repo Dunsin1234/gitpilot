@@ -1,4 +1,6 @@
-import { useQuery } from "@tanstack/react-query";
+import { publicOnly } from "./build";
+import { ownerRequest, useSession } from "./session";
+import { skipToken, useQuery } from "@tanstack/react-query";
 export type Case = {
   name: string;
   case_id: string;
@@ -67,7 +69,7 @@ export const done = (s?: Status) =>
   s === "awaiting_human_review" || s === "failed";
 export const label = (s: string) => s.replaceAll("_", " ");
 export const date = (s: string) => new Date(s).toLocaleString();
-export const repairs = "/api/v1/repairs";
+export const repairs = publicOnly ? "" : "/api/v1/repairs";
 
 type TaskRequest = { issue: string; repository_url: string | null };
 type GitHubIssueRequest = { issue_url: string };
@@ -161,34 +163,13 @@ export async function request<T>(
     timeoutMs === null
       ? signal
       : AbortSignal.any([signal, AbortSignal.timeout(timeoutMs)]);
-  let response: Response;
-  let json;
-  try {
-    response = await fetch(
-      (import.meta.env.VITE_API_BASE || "/backend") + path,
-      {
-        signal: active,
-        ...(body
-          ? {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify(body),
-            }
-          : {}),
-      },
-    );
-    json = await response.json().catch((error) => {
-      if (error instanceof SyntaxError) return null;
+  const { response, json } = await ownerRequest(path, active, body).catch(
+    (error) => {
+      if (!signal.aborted && active.aborted)
+        throw new Error("Request timed out.");
       throw error;
-    });
-  } catch (error) {
-    if (signal.aborted) throw error;
-    throw new Error(
-      active.aborted
-        ? "Request timed out."
-        : "Network error. Check your connection to the API.",
-    );
-  }
+    },
+  );
   if (path === "/ready" && response.status === 503 && json?.services)
     return json;
   if (!response.ok || !json) {
@@ -200,10 +181,11 @@ export async function request<T>(
   return json;
 }
 export function useApi<T>(path: string, interval: number | false = 15000) {
+  const owner = useSession().mode === "owner";
   return useQuery({
     queryKey: [path],
-    queryFn: ({ signal }) => request<T>(path, signal),
-    enabled: !!path,
+    queryFn: publicOnly ? skipToken : ({ signal }) => request<T>(path, signal),
+    enabled: !publicOnly && owner && !!path,
     refetchInterval: interval,
   });
 }
@@ -215,17 +197,19 @@ export function useCases() {
 }
 export function useTask(id: string) {
   const path = id ? repairs + "/" + encodeURIComponent(id) : "";
+  const owner = useSession().mode === "owner";
   return useQuery({
     queryKey: [path],
-    enabled: !!id,
+    enabled: !publicOnly && owner && !!id,
     queryFn: ({ signal }) => request<Detail>(path, signal),
     refetchInterval: (q) => (done(q.state.data?.status) ? false : 2200),
   });
 }
 export function useEvents(id: string, status?: Status) {
+  const owner = useSession().mode === "owner";
   return useQuery({
     queryKey: ["events", id, status],
-    enabled: !!id,
+    enabled: !publicOnly && owner && !!id,
     queryFn: ({ signal }) =>
       request<EventRow[]>(
         repairs + "/" + encodeURIComponent(id) + "/events",

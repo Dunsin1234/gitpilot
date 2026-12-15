@@ -5,6 +5,9 @@ body {
 main {
   padding: clamp(18px, 2.35vw, 42px);
 }
+header {
+  padding-inline: clamp(18px, 2.35vw, 42px);
+}
 h1 {
   font-size: clamp(26px, 2.35vw, 36px);
 }
@@ -622,4 +625,281 @@ th {
 .markdown a {
   color: var(--pine);
   text-decoration: underline;
+}
+
+header .search,
+header .account {
+  min-height: 44px;
+  min-width: 44px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+header .account {
+  color: var(--pine);
+  white-space: nowrap;
+  padding: 9px 13px;
+  border-radius: 8px;
+}
+.account:hover,
+.privateAction button:hover {
+  transform: translateY(-1px);
+}
+header .crumb {
+  white-space: nowrap;
+}
+.signin {
+  max-height: 94dvh;
+  width: min(440px, 92vw);
+  padding: clamp(20px, 4vw, 32px);
+  box-shadow: 0 24px 80px #001d1640;
+}
+.signin::backdrop {
+  background: #041b177a;
+  backdrop-filter: blur(4px);
+}
+.signin .kicker {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.signin h2 {
+  font-size: 28px;
+  letter-spacing: -0.035em;
+  margin: 18px 0 6px;
+}
+.signin p {
+  margin: 0 0 22px;
+}
+.signin .row button,
+.tokenField button,
+.signin form > button:last-child {
+  background: transparent;
+  border: 0;
+}
+.signin form {
+  display: grid;
+  gap: 9px;
+}
+.signin label {
+  font-weight: 600;
+  margin: 0;
+}
+.signin button,
+.signin input {
+  min-height: 44px;
+}
+.tokenField {
+  position: relative;
+}
+.tokenField input {
+  margin: 0;
+  width: 100%;
+  padding-right: 50px;
+}
+.tokenField button {
+  position: absolute;
+  right: 1px;
+  top: 0;
+  width: 44px;
+}
+.signin .primary {
+  margin-top: 12px;
+}
+.signin [role="alert"] {
+  margin: 0;
+  color: var(--red);
+}
+.privateAction {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--tint);
+  border-block: 1px solid var(--line);
+  padding: 14px 16px;
+  margin: 18px 0;
+}
+.privateAction svg {
+  color: var(--pine);
+}
+.privateAction span {
+  flex: 1 1 245px;
+}
+.privateAction button {
+  color: var(--pine);
+}
+.showcase {
+  display: grid;
+  grid-template-columns: minmax(225px, 29%) 1fr;
+  padding: 0;
+  margin: 22px 0 28px;
+}
+.caseList,
+.featured {
+  padding: var(--pad);
+}
+.caseList {
+  border-right: 1px solid var(--line);
+}
+.caseList button {
+  width: 100%;
+  text-align: left;
+  justify-content: flex-start;
+  border: 0;
+  margin-top: 5px;
+  min-height: 49px;
+  padding-inline: 9px;
+}
+.caseList span {
+  flex: 1;
+}
+.caseList small {
+  font-variant-numeric: tabular-nums;
+}
+.caseList svg {
+  color: var(--pine);
+}
+.caseList a {
+  margin-top: 16px;
+}
+.caseList .kicker {
+  display: block;
+  margin: 6px 0 12px;
+}
+.featured h2 {
+  margin: 0;
+}
+.featured .row {
+  margin-bottom: 14px;
+}
+.demoLinks p {
+  max-width: 55ch;
+}
+.notes {
+  margin: 20px 0;
+}
+.notes h3 {
+  margin: 4px 0;
+}
+.notes b {
+  color: var(--ink);
+}
+@media (max-width: 1150px) {
+  header .headerTitle,
+  header .ready,
+  .account span {
+    display: none;
+  }
+  .showcase {
+    grid-template-columns: 1fr;
+  }
+  .caseList {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .caseList button {
+    width: auto;
+    gap: 6px;
+    margin-right: 6px;
+  }
+  .caseList a {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  header .crumb {
+    display: inline;
+    font-size: 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  header .account {
+    padding: 6px;
+  }
+}
+@media (max-width: 650px) {
+  .caseList button {
+    width: 100%;
+    margin: 0;
+    min-height: 44px;
+  }
+  .caseList .kicker {
+    margin: 0 0 6px;
+  }
+  .signin .row button {
+    padding: 6px;
+  }
+  .privateAction > svg {
+    display: none;
+  }
+}
+@media (max-width: 480px) {
+  header {
+    gap: 4px;
+  }
+  header .crumb {
+    font-size: 0;
+  }
+  header .crumb::before {
+    content: attr(data-mode);
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="Reduced"]) .signin[open],
+  html:not([data-motion="Reduced"]) .featured {
+    animation: open-workspace 0.22s ease-out;
+  }
+}
+@keyframes open-workspace {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.headerTitle::before {
+  content: "/";
+  margin-right: 12px;
+  color: var(--muted);
+}
+.demoLinks .kicker,
+.patchFile {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.patchFile {
+  flex: 1 1 180px;
+  color: var(--muted);
+}
+.patchFile select {
+  flex: 1;
+}
+:root[data-theme="Light"],
+:root:not([data-theme]) {
+  --muted: #465669;
+}
+@media (prefers-color-scheme: light) {
+  :root[data-theme="System"] {
+    --muted: #465669;
+  }
+}
+@media (max-width: 650px) {
+  .patchFile {
+    flex-basis: 100%;
+  }
+  .viewer .hunk:not(:has(.pair)) {
+    width: 100%;
+  }
+  .viewer .hunk > .line code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    flex: 1;
+  }
+  .viewer .hunk > .line i {
+    width: 24px;
+  }
+  .viewer .hunk > .line > span {
+    width: 14px;
+  }
 }

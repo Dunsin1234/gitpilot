@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Check, X } from "lucide-react";
-import before from "../../benchmarks/results/concurrency_before_rate_limiting.json";
-import after from "../../benchmarks/results/concurrency_baseline.json";
+import { before, after } from "./recordings.json";
 import "./reliability.css";
 
 const modes = ["sequential", "concurrent"] as const;
@@ -15,12 +14,7 @@ const names: Record<string, string> = {
 const { sequential, concurrent } = after;
 const speed = sequential.total_time / concurrent.total_time;
 const batches = [before, after];
-const start = Math.min(
-  ...concurrent.results.map((t) => Date.parse(t.started_at)),
-);
-const offset = (stamp: string) => (Date.parse(stamp) - start) / 1000;
-
-const span = Math.max(...concurrent.results.map((t) => offset(t.finished_at)));
+const span = Math.max(...concurrent.results.map((t) => t.finished_at));
 export function Reliability({ operations = false }: { operations?: boolean }) {
   const [mode, select] = useState<(typeof modes)[number]>("concurrent");
   const [caseId, inspect] = useState(concurrent.results[0].case_id);
@@ -137,20 +131,20 @@ export function Reliability({ operations = false }: { operations?: boolean }) {
           </p>
           {concurrent.workers.map((pid) => (
             <div key={pid} className="lane">
-              <small>PID {pid}</small>
+              <small>Lane {pid}</small>
               <div>
                 {concurrent.results.map(
                   (t, j) =>
-                    t.worker_pid === pid && (
+                    t.worker === pid && (
                       <button
                         key={t.case_id}
                         aria-pressed={caseId === t.case_id}
                         title={
                           names[t.case_id] +
                           " · " +
-                          offset(t.started_at).toFixed(2) +
+                          t.started_at.toFixed(2) +
                           "–" +
-                          offset(t.finished_at).toFixed(2) +
+                          t.finished_at.toFixed(2) +
                           " s"
                         }
                         onClick={() => {
@@ -158,12 +152,9 @@ export function Reliability({ operations = false }: { operations?: boolean }) {
                           inspect(t.case_id);
                         }}
                         style={{
-                          left: (100 * offset(t.started_at)) / span + "%",
+                          left: (100 * t.started_at) / span + "%",
                           width:
-                            (100 *
-                              (offset(t.finished_at) - offset(t.started_at))) /
-                              span +
-                            "%",
+                            (100 * (t.finished_at - t.started_at)) / span + "%",
                         }}
                       >
                         {j + 1} <span>{names[t.case_id]}</span>

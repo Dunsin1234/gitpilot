@@ -1,4 +1,8 @@
-import saved from "../../benchmarks/results/repair_baseline.json";
+import { publicOnly } from "./build";
+import { CaseNotes } from "./Demo";
+import { PrivateAction } from "./Account";
+import { saved } from "./recordings.json";
+import { useSession } from "./session";
 import { useEffect, useState, useRef } from "react";
 import {
   Link,
@@ -9,7 +13,7 @@ import {
 } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import { PanelRight, History } from "lucide-react";
-import { lazy, Suspense } from "react";
+import { Patch } from "./Patch";
 import {
   date,
   done,
@@ -79,14 +83,6 @@ export function Timeline({
         ))}
       </ol>
     </>
-  );
-}
-const PatchView = lazy(() => import("./PatchView"));
-export function Patch({ patch }: { patch: string }) {
-  return (
-    <Suspense fallback={<div className="skeleton">Loading patch…</div>}>
-      <PatchView patch={patch} />
-    </Suspense>
   );
 }
 function Tests({ r }: { r: Result }) {
@@ -282,13 +278,16 @@ function Submit() {
   );
 }
 function Archive({ index }: { index: number }) {
+  const { mode } = useSession();
   const r = saved[index],
     navigate = useNavigate();
   return (
     <div className="archive">
       <div className="row">
         <span className="kicker">Saved benchmark · read only</span>
-        <Link to="/repairs">Live submission</Link>
+        {!publicOnly && mode === "owner" && (
+          <Link to="/repairs">Live submission</Link>
+        )}
       </div>
       <h2>{r.name}</h2>
       <select
@@ -307,6 +306,7 @@ function Archive({ index }: { index: number }) {
       <p>
         {r.latency} s · {r.attempts} attempt · {r.tests_executed} tests passed
       </p>
+      <CaseNotes index={index} />
       <strong>Proposed patch</strong>
       <Patch key={index} patch={r.patch} />
       <details>
@@ -325,6 +325,25 @@ export function Workspace() {
     [show, toggle] = useState(() => window.innerWidth > 900),
     [search, set] = useState(""),
     [status, filter] = useState("");
+  const { mode } = useSession();
+  if (publicOnly || mode !== "owner")
+    return (
+      <>
+        <h1>
+          Repair <b>workspace</b>
+        </h1>
+        <PrivateAction>
+          Only the owner can submit live repairs. These five saved runs are
+          read-only.
+        </PrivateAction>
+        <section>
+          <Archive index={saved[archive] ? archive : 0} />
+        </section>
+        <Link to="/infrastructure">
+          Explore execution timelines from the concurrency benchmark →
+        </Link>
+      </>
+    );
   const tasks = history.data?.filter(
     (t) =>
       (!status || status === t.status) &&

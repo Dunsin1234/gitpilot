@@ -1,3 +1,5 @@
+import { publicOnly } from "./build";
+import { DemoOverview, DemoRepository } from "./Demo";
 import { lazy, Suspense, useEffect, useState, useRef } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -27,9 +29,11 @@ import {
   type Task,
   type Analysis,
 } from "./api";
-import { State, Timeline, Patch } from "./Workspace";
+import { Patch } from "./Patch";
+import { State, Timeline } from "./Workspace";
 import { NewRepair } from "./App";
-import saved from "../../benchmarks/results/repair_baseline.json";
+import { saved } from "./recordings.json";
+import { useSession } from "./session";
 import { Reliability } from "./Reliability";
 const MarkdownResult = lazy(() => import("./MarkdownResult"));
 const Network = lazy(() => import("./Network"));
@@ -459,10 +463,28 @@ function Operations({ infra = false }: { infra?: boolean }) {
   );
 }
 export function Overview() {
-  return <Operations />;
+  const { mode } = useSession();
+  return !publicOnly && mode === "owner" ? <Operations /> : <DemoOverview />;
 }
 export function Infrastructure() {
-  return <Operations infra />;
+  const { mode } = useSession();
+  return !publicOnly && mode === "owner" ? (
+    <Operations infra />
+  ) : (
+    <>
+      <h1>
+        System <b>infrastructure</b>
+      </h1>
+      <p>
+        Illustrative service map · Select a component to inspect its role. Live
+        health checks are private.
+      </p>
+      <Suspense fallback={<p>Loading service map…</p>}>
+        <Network infra />
+      </Suspense>
+      <Reliability operations />
+    </>
+  );
 }
 function Chart({ onPick }: { onPick: ((i: number) => void) | null }) {
   return (
@@ -494,18 +516,18 @@ export function Benchmarks() {
         </div>
         <div>
           <strong>02 / Retrieval</strong>
-          <h2>84.47% lower median latency</h2>
-          <p>6.43× speedup across five queries</p>
+          <h2>83.68% lower median latency</h2>
+          <p>5 of 5 queries ranked the expected file first</p>
           <Suspense>
             <Plot
               rows={[
-                { name: "Original", value: 100 },
-                { name: "Optimized", value: 15.53 },
+                { name: "Cold", value: 116.4 },
+                { name: "Warm", value: 19.0 },
               ]}
-              unit="%"
+              unit="ms"
             />
           </Suspense>
-          <small>Relative to original latency · reported baseline</small>
+          <small>Median search time · cold and warm embedding cache</small>
         </div>
       </div>
       <div className="report coverage">
@@ -542,9 +564,9 @@ export function Benchmarks() {
           concurrency_baseline.json. Speedup divides the latest sequential time
           by the latest concurrent time. Repair and concurrency results come
           from separate JSON runs in benchmarks/results. The middle of five
-          sorted repair durations is 9.534 s. Retrieval uses the supplied
-          measurements normalized to original latency. No retrieval JSON was
-          available. Backend suite verification · 87 passing tests.
+          sorted repair durations is 9.534 s. Retrieval timings come from a
+          local run of benchmark_retrieval.py across five queries with a warmed
+          embedding model. Latencies vary by hardware.
         </p>
       </details>
     </>
@@ -574,6 +596,14 @@ function AnalysisWait() {
   );
 }
 export function Repository() {
+  const { mode } = useSession();
+  return !publicOnly && mode === "owner" ? (
+    <LiveRepository />
+  ) : (
+    <DemoRepository />
+  );
+}
+function LiveRepository() {
   const [tab, inspect] = useState("Analysis"),
     [file, selectFile] = useState("");
   const [github, mode] = useState(false),
