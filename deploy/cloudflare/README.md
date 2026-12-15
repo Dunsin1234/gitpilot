@@ -17,11 +17,17 @@ services or backend configuration are required.
    to the exact default branch, allow no tags and add a required reviewer
    where supported. This restriction matters because workflows can also be
    edited on other branches. Update the rule if the default branch changes.
-4. Add two **environment secrets** there. Set `CLOUDFLARE_ACCOUNT_ID` to the
-   account that owns the existing Workers subdomain. Set `CLOUDFLARE_API_TOKEN`
-   to a scoped API token with Workers Scripts Edit on that account. No
-   global key, DNS edits, backend credentials or Gemini key are needed.
-   Do not duplicate these as repository-wide secrets.
+4. Under **Settings → Secrets and variables → Actions**, configure two
+   **repository secrets**. Set `CLOUDFLARE_ACCOUNT_ID` to the account that owns
+   the existing Workers subdomain and `CLOUDFLARE_API_TOKEN` to a token scoped
+   to Workers Scripts Edit on that account. No global key, DNS edits, backend
+   credentials or Gemini key are needed.
+
+The `production` environment controls deployment approvals and branch rules.
+The credentials are currently repository secrets. Other eligible workflows
+could reference them, so review workflow changes carefully. To restrict access
+to that environment, explicitly migrate both secrets and remove the repository
+copies after validating the migration.
 
 ## Release
 
@@ -35,7 +41,7 @@ The release runs the same CI jobs at the selected SHA. The frontend job tests
 the Docker image on localhost and copies only `/srv/gitpilot` from that
 container. The deployment job downloads the exact same-run artifact by ID,
 checks the index SHA-256, copies `_headers` into `dist-public/` and runs
-Wrangler 4.173.1 from `npm ci`. Only the publish step receives credentials.
+Wrangler 4.173.1 from `npm ci`. Only the publish step in this workflow references the Cloudflare secrets.
 The checks and rollout share a concurrency group. A new run cannot cancel a
 deployment in progress. Rerun the complete workflow if the one-day artifact
 expires.

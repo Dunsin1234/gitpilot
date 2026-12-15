@@ -1,3 +1,4 @@
+import os
 import time
 import json
 import httpx
@@ -220,9 +221,23 @@ def run_benchmark(client, concurrent):
     return summary
 
 
+def owner_client():
+    # Use only a process-local credential. Never put it in URLs or result data.
+    token = os.environ.get("GITPILOT_OWNER_TOKEN", "")
+    if len(token) < 32 or not token.isascii() or not token.isprintable() or " " in token:
+        raise SystemExit("Set a valid GITPILOT_OWNER_TOKEN before running this benchmark.")
+
+    return httpx.Client(
+        headers={"Authorization": f"Bearer {token}"},
+        timeout=30,
+        trust_env=False,
+        follow_redirects=False,
+    )
+
+
 def main():
 
-    with httpx.Client(timeout=30) as client:
+    with owner_client() as client:
 
         sequential = run_benchmark(
             client,
@@ -235,7 +250,7 @@ def main():
         )
 
     print("\n" + "=" * 60)
-    print("DEVPILOT CONCURRENCY BENCHMARK")
+    print("GITPILOT CONCURRENCY BENCHMARK")
     print("=" * 60)
 
     seq_time = sequential["total_time"]
@@ -287,7 +302,7 @@ def main():
     )
 
     destination = Path(
-        "benchmarks/results/concurrency_baseline.json"
+        ".cache/concurrency_benchmark.json"
     )
 
     destination.parent.mkdir(

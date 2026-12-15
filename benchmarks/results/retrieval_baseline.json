@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "methodology": {
+    "model": "BAAI/bge-small-en-v1.5",
+    "python": "3.12.3",
+    "dependencies": {
+      "fastembed": "0.9.1",
+      "qdrant-client": "1.20.0",
+      "onnxruntime": "1.32.0"
+    },
+    "corpus": "Fixed Python snippets in benchmarks/benchmark_retrieval.py",
+    "retrieval": "In-memory cosine and keyword ranks fused with reciprocal rank fusion",
+    "top_k": 3,
+    "cache": "Warm model first. Fresh temporary SQLite database per query, then repeat the same search using that database.",
+    "timing": "perf_counter around retrieve_chunks, including query encoding, indexing and ranking. Excludes model warmup, cloning and generation.",
+    "reduction": "100 * (median cold - median warm) / median cold",
+    "quality": "Warm rankings, one relevant file per query. Metrics are fractions averaged over queries."
+  },
+  "sample_sizes": {
+    "files": 5,
+    "queries": 5,
+    "cold_searches": 5,
+    "warm_searches": 5
+  },
+  "median_cold_ms": 193.448290003289,
+  "median_warm_ms": 31.782565005414654,
+  "latency_reduction_percent": 83.57051126951069,
+  "quality": {
+    "top1_accuracy": 1.0,
+    "recall_at_3": 1.0,
+    "precision_at_3": 0.3333333333333333
+  },
+  "samples": [
+    {
+      "query": "How are expired authentication tokens detected?",
+      "expected_file": "middleware.py",
+      "cold_ms": 193.448290003289,
+      "warm_ms": 30.82013499806635,
+      "cold_files": [
+        "middleware.py",
+        "cache.py",
+        "inventory.py"
+      ],
+      "warm_files": [
+        "middleware.py",
+        "cache.py",
+        "inventory.py"
+      ]
+    },
+    {
+      "query": "Calculate the total price of shopping cart items",
+      "expected_file": "cart.py",
+      "cold_ms": 218.53563300101086,
+      "warm_ms": 31.782565005414654,
+      "cold_files": [
+        "cart.py",
+        "inventory.py",
+        "middleware.py"
+      ],
+      "warm_files": [
+        "cart.py",
+        "inventory.py",
+        "middleware.py"
+      ]
+    },
+    {
+      "query": "Prevent inventory from becoming negative",
+      "expected_file": "inventory.py",
+      "cold_ms": 171.13576400151942,
+      "warm_ms": 34.64539800188504,
+      "cold_files": [
+        "inventory.py",
+        "cart.py",
+        "middleware.py"
+      ],
+      "warm_files": [
+        "inventory.py",
+        "cart.py",
+        "middleware.py"
+      ]
+    },
+    {
+      "query": "Remove outdated entries from Redis cache",
+      "expected_file": "cache.py",
+      "cold_ms": 260.06865200179163,
+      "warm_ms": 25.186853999912273,
+      "cold_files": [
+        "cache.py",
+        "middleware.py",
+        "inventory.py"
+      ],
+      "warm_files": [
+        "cache.py",
+        "middleware.py",
+        "inventory.py"
+      ]
+    },
+    {
+      "query": "Establish a database connection",
+      "expected_file": "database.py",
+      "cold_ms": 169.12221100210445,
+      "warm_ms": 37.25168399978429,
+      "cold_files": [
+        "database.py",
+        "middleware.py",
+        "cart.py"
+      ],
+      "warm_files": [
+        "database.py",
+        "middleware.py",
+        "cart.py"
+      ]
+    }
+  ]
+}

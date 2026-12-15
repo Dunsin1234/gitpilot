@@ -1,11 +1,14 @@
+import json
 import os
+import platform
+from importlib.metadata import version
 import time
 import tempfile
 
 from pathlib import Path
 from statistics import median
 
-from app.retrieval.embeddings import get_embedder
+from app.retrieval.embeddings import MODEL_NAME, get_embedder
 from app.retrieval.search import retrieve_chunks
 
 
@@ -91,7 +94,7 @@ def timed_search(query):
     return results, elapsed
 
 
-def benchmark():
+def benchmark(destination=Path(".cache/retrieval_benchmark.json")):
 
     # Load and warm up the embedding model before timing.
     model = get_embedder()
@@ -99,8 +102,7 @@ def benchmark():
     list(model.embed(["warmup"]))
     list(model.query_embed("warmup"))
 
-    cold_times = []
-    warm_times = []
+    samples = []
 
     top1_hits = 0
     top3_hits = 0
@@ -123,13 +125,19 @@ def benchmark():
                 cold_results, cold_time = timed_search(query)
                 warm_results, warm_time = timed_search(query)
 
-                cold_times.append(cold_time)
-                warm_times.append(warm_time)
-
                 paths = [
                     result["path"]
                     for result in warm_results
                 ]
+
+                samples.append({
+                    "query": query,
+                    "expected_file": expected,
+                    "cold_ms": cold_time * 1000,
+                    "warm_ms": warm_time * 1000,
+                    "cold_files": [result["path"] for result in cold_results],
+                    "warm_files": paths,
+                })
 
                 if paths and paths[0] == expected:
                     top1_hits += 1
@@ -154,37 +162,57 @@ def benchmark():
         else:
             os.environ["EMBEDDING_CACHE_PATH"] = original_path
 
-    cold = median(cold_times)
-    warm = median(warm_times)
+    cold = median(row["cold_ms"] for row in samples)
+    warm = median(row["warm_ms"] for row in samples)
+    reduction = 100 * (cold - warm) / cold if cold else 0
+    count = len(samples)
+    quality = {
+        "top1_accuracy": top1_hits / count,
+        "recall_at_3": top3_hits / count,
+        "precision_at_3": sum(precision_scores) / count,
+    }
+    report = {
+        "schema_version": 1,
+        "methodology": {
+            "model": MODEL_NAME,
+            "python": platform.python_version(),
+            "dependencies": {
+                name: version(name) for name in ("fastembed", "qdrant-client", "onnxruntime")
+            },
+            "corpus": "Fixed Python snippets in benchmarks/benchmark_retrieval.py",
+            "retrieval": "In-memory cosine and keyword ranks fused with reciprocal rank fusion",
+            "top_k": 3,
+            "cache": "Warm model first. Fresh temporary SQLite database per query, then repeat the same search using that database.",
+            "timing": "perf_counter around retrieve_chunks, including query encoding, indexing and ranking. Excludes model warmup, cloning and generation.",
+            "reduction": "100 * (median cold - median warm) / median cold",
+            "quality": "Warm rankings, one relevant file per query. Metrics are fractions averaged over queries.",
+        },
+        "sample_sizes": {
+            "files": len(FILES),
+            "queries": count,
+            "cold_searches": count,
+            "warm_searches": count,
+        },
+        "median_cold_ms": cold,
+        "median_warm_ms": warm,
+        "latency_reduction_percent": reduction,
+        "quality": quality,
+        "samples": samples,
+    }
 
-    improvement = (
-        (cold - warm) / cold * 100
-        if cold > 0 else 0
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(
+        json.dumps(report, indent=2, allow_nan=False) + "\n",
+        encoding="utf-8",
     )
-
-    print("\n" + "=" * 50)
-    print("DEVPILOT RETRIEVAL BENCHMARK")
-    print("=" * 50)
-
-    print(f"Queries evaluated: {len(QUERIES)}")
-    print(f"Median cold latency: {cold:.4f}s")
-    print(f"Median warm latency: {warm:.4f}s")
-    print(f"Latency reduction: {improvement:.2f}%")
-
-    print(
-        f"Top-1 accuracy: "
-        f"{top1_hits / len(QUERIES):.2%}"
-    )
-
-    print(
-        f"Recall@3: "
-        f"{top3_hits / len(QUERIES):.2%}"
-    )
-
-    print(
-        f"Precision@3: "
-        f"{sum(precision_scores) / len(QUERIES):.2%}"
-    )
+    print(f"\nGitpilot retrieval benchmark · {count} queries")
+    print(f"Median cold latency: {cold:.2f} ms")
+    print(f"Median warm latency: {warm:.2f} ms")
+    print(f"Latency reduction: {reduction:.2f}%")
+    for metric, value in quality.items():
+        print(f"{metric}: {value:.2%}")
+    print(f"Results saved to {destination}")
+    return report
 
 
 if __name__ == "__main__":
